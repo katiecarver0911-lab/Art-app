@@ -598,6 +598,9 @@ html body{--line:light-dark(rgba(46,44,41,.13),rgba(236,232,226,.12))}
 .sugg button{all:unset;cursor:pointer;padding:9px 14px;border-radius:99px;border:1px solid var(--line);font-size:15px}
 @media (prefers-color-scheme:dark){.sbar,.pinin{background:#1d1a18}.sres:hover{background:rgba(255,255,255,.06)}.sheetov{background:rgba(0,0,0,.55)}}
 #chlearn{margin-top:10px}
+.mypal{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}.mpsw{display:flex;border-radius:12px;overflow:hidden;height:44px;border:1px solid var(--line)}.mpsw i{flex:1}
+.seg[hidden]{display:none!important}
+@media(max-width:760px){.pbacts{flex-wrap:wrap}.pbacts #pbuse{flex:1 1 100%;order:3}}
 </style>
 </head>
 <body>
@@ -681,7 +684,7 @@ html body{--line:light-dark(rgba(46,44,41,.13),rgba(236,232,226,.12))}
           <label class="btn sm">Choose colour<input id="ahex" type="color" value="#9bd13a" style="width:0;height:0;opacity:0;position:absolute"></label>
         </div>
         <div id="abox"></div>
-        <div class="seg" data-g="fit"><button data-v="near" class="on">Shift nearby</button><button data-v="rekey">Re-key all</button><button data-v="harmony">Harmony</button></div>
+        <div class="seg" data-g="fit"><button data-v="near" class="on">Shift nearby</button><button data-v="rekey">Re-key all</button><button data-v="harmony">Harmony</button><button data-v="mine">My palette</button></div>
         <div class="seg" data-g="scheme" id="schemeRow" hidden><button data-v="analogous" class="on">Analogous</button><button data-v="complementary">Compl.</button><button data-v="split">Split</button><button data-v="triadic">Triadic</button></div>
         <p class="tip" id="fittip"></p>
       </div>
@@ -750,7 +753,7 @@ html body{--line:light-dark(rgba(46,44,41,.13),rgba(236,232,226,.12))}
 <!-- PALETTE BUILDER -->
 <section class="sec" id="s-palette" hidden>
   <header class="sh"><div><h2>Palette builder</h2><p>Pick a colour you love and lock it in. Every shuffle then only offers colours that go with it, using classic colour harmonies.</p></div>
-    <div class="acts"><button class="btn" id="pbcopy">Copy all</button><button class="btn pri" id="pbshuf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div></header>
+    <div class="acts pbacts"><button class="btn" id="pbuse">Apply to reference</button><button class="btn" id="pbcopy">Copy all</button><button class="btn pri" id="pbshuf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div></header>
   <div class="pbwrap">
     <div>
       <div class="pbsw" id="pbsw"></div>
@@ -958,7 +961,7 @@ function setRef(c,name){REF=makeImg(c);RS.manual=false;refPal=paletteFrom(REF.L,
   if(name){$('#rnote').textContent=`Reference: ${name}. It's also used by Paint live.`;store.set('vcs-ref',scaled(c,900).toDataURL('image/jpeg',0.85));if(LV.sample){LV.src=null;LV.p=null;LV.res=null;LV.sample=false;$('#lnote').textContent='Start the camera or snap a photo of your painting to compare it with your reference.'}}
   renderRef();prepRefSmall();analysePaint();drawThumbs(true);}
 function autoTarget(an){const pool=refPal.filter(o=>o.C>8);const list=(an.C>8&&pool.length)?pool:refPal;let best=null,bs=1e9;list.forEach(o=>{const s=(an.C>8?angDiff(o.h,an.h):0)+Math.abs(o.C-an.C)*0.5+Math.abs(o.L-an.L)*0.3;if(s<bs){bs=s;best=o}});return best}
-function makeT(){const an=RS.anchor,tg=RS.target;let dh=0,cr=1,dL=0,th=0;if(an&&tg){dh=sdiff(an.h,tg.h);cr=Math.max(0.25,Math.min(3,an.C/Math.max(tg.C,4)));dL=an.L-tg.L;th=tg.h}
+function makeT(){if(RS.fit==='mine'){const P=palT(),hs=RS.hue,sat=RS.sat/100,con=RS.con/100,wm=RS.warm;return(l,a,b)=>{let q=P(l,a,b),c=Math.hypot(q[1],q[2]),h=Math.atan2(q[2],q[1])*R2D+hs;c*=sat;const L=50+(q[0]-50)*con;return[Math.max(0,Math.min(100,L)),c*Math.cos(rad(h))+wm*0.35,c*Math.sin(rad(h))+wm]}}const an=RS.anchor,tg=RS.target;let dh=0,cr=1,dL=0,th=0;if(an&&tg){dh=sdiff(an.h,tg.h);cr=Math.max(0.25,Math.min(3,an.C/Math.max(tg.C,4)));dL=an.L-tg.L;th=tg.h}
   const sch=an?SCH[RS.scheme].map(x=>(an.h+x+360)%360):[],hs=RS.hue,sat=RS.sat/100,con=RS.con/100,wm=RS.warm,use=an&&tg;
   return(l,a,b)=>{let c=Math.hypot(a,b),h=Math.atan2(b,a)*R2D;
     if(use){if(RS.fit==='near'){const w=Math.exp(-((angDiff(h,th)/40)**2))*Math.min(1,c/12);h+=dh*w;c*=1+(cr-1)*w;l+=dL*w}
@@ -981,13 +984,13 @@ function renderRef(){if(!REF)return;const cv=$('#rcv'),v=RS.hold?'orig':RS.view;
   const T=makeT();
   $('#rpal').innerHTML=refPal.map((o,i)=>`<button class="swb ${RS.target===o?'sel':''}" data-i="${i}" aria-label="${o.hex}, value ${V(o.L)}"><span style="background:${o.hex}"></span>V ${V(o.L)} · ${pct(o.w)}</button>`).join('');
   const an=RS.anchor,tg=RS.target;
-  $('#abox').innerHTML=an?`<div class="anchor"><div class="big" style="background:${an.hex}"></div><span class="arr">→</span><div class="big" style="background:${tg?tg.hex:'transparent'}"></div><p><b>Your paint ${an.hex}</b><br>value ${V(an.L)}, chroma ${Math.round(an.C)}, ${describe(an.C,an.h)}.${tg?` Replaces ${tg.hex} (value ${V(tg.L)}).`:''}</p></div>`:`<div class="anchor"><div class="big" style="background:repeating-linear-gradient(45deg,var(--card2) 0 6px,var(--line) 6px 12px)"></div><p>No anchor paint yet. The sliders below still adjust the whole palette.</p></div>`;
+  $('#abox').innerHTML=RS.fit==='mine'?`<div class="mypal"><p class="mono">Your palette from the Palette builder</p><div class="mpsw">${PB.sw.map(s=>`<i style="background:${s.hex}" title="${s.hex}"></i>`).join('')}</div><label class="acchk"><input type="checkbox" id="palkeep" ${RS.palKeep!==false?'checked':''}> Keep my reference’s values</label><button class="btn sm" id="goPB">Change palette →</button></div>`:an?`<div class="anchor"><div class="big" style="background:${an.hex}"></div><span class="arr">→</span><div class="big" style="background:${tg?tg.hex:'transparent'}"></div><p><b>Your paint ${an.hex}</b><br>value ${V(an.L)}, chroma ${Math.round(an.C)}, ${describe(an.C,an.h)}.${tg?` Replaces ${tg.hex} (value ${V(tg.L)}).`:''}</p></div>`:`<div class="anchor"><div class="big" style="background:repeating-linear-gradient(45deg,var(--card2) 0 6px,var(--line) 6px 12px)"></div><p>No anchor paint yet. The sliders below still adjust the whole palette.</p></div>`;
   $('#schemeRow').hidden=RS.fit!=='harmony';
-  $('#fittip').textContent=RS.fit==='near'?'Only colours near the replaced one move; the rest stay as they are.':RS.fit==='rekey'?'Every colour rotates and changes intensity by the same amount, like a colour grade.':'Every colour is pulled onto a colour scheme built from your paint.';
+  $('#fittip').textContent=RS.fit==='mine'?'Each reference colour is matched to a palette colour with a similar value, so the picture keeps its light and dark design.':RS.fit==='near'?'Only colours near the replaced one move; the rest stay as they are.':RS.fit==='rekey'?'Every colour rotates and changes intensity by the same amount, like a colour grade.':'Every colour is pulled onto a colour scheme built from your paint.';
   $('#npal').innerHTML=refPal.map(o=>{const q=T(o.L,o.a,o.b),nw=sw({L:q[0],a:q[1],b:q[2],w:o.w});return`<div class="mix"><i style="background:${o.hex}"></i><span class="mute">→</span><i style="background:${nw.hex}"></i><span><b>${nw.hex}</b> · V ${V(nw.L)}<br><em>${mixHint(o,nw)}</em></span></div>`}).join('');
   $('#rfind').innerHTML=fl(critFinds(REF.stats))}
 const refRender=()=>later(renderRef);
-function setAnchor(lab){RS.anchor=sw({...lab,w:1});if(!RS.manual||!RS.target)RS.target=autoTarget(RS.anchor);RS.view='recolour';syncChips('rview','recolour');renderRef();toast('Palette rebuilt around your paint. Tap another reference colour to change which one it replaces.')}
+function setAnchor(lab){if(RS.fit==='mine'){RS.fit='near';syncChips('fit','near')}RS.anchor=sw({...lab,w:1});if(!RS.manual||!RS.target)RS.target=autoTarget(RS.anchor);RS.view='recolour';syncChips('rview','recolour');renderRef();toast('Palette rebuilt around your paint. Tap another reference colour to change which one it replaces.')}
 
 /* anchor sheet */
 const SH={c:null,im:null,pick:null,white:null,mode:'paint'};
@@ -1407,7 +1410,7 @@ const SCHEMES={auto:['Surprise me','A different harmony each shuffle.'],analogou
 const OFFS={analogous:[0,-30,30,-55,55],complementary:[0,180,180,0],split:[0,150,210],triadic:[0,120,240],square:[0,90,180,270],mono:[0]};
 let PB;try{PB=JSON.parse(store.get('vcs-pb'))}catch(e){}
 if(!PB||!Array.isArray(PB.sw))PB={n:5,scheme:'auto',used:'analogous',sw:[{hex:'#e0803c',lock:true},{hex:'#f2c27b',lock:false},{hex:'#7a4a6e',lock:false},{hex:'#2e2a3d',lock:false},{hex:'#4f7f99',lock:false}]};
-const pbSave=()=>store.set('vcs-pb',JSON.stringify(PB));
+const pbSave=()=>{store.set('vcs-pb',JSON.stringify(PB));if(RS.fit==='mine'){REF&&(REF.prev=REF.prev);thumbDirty=true;refRender()}};
 function pbShuffle(){const n=PB.n;while(PB.sw.length<n)PB.sw.push({hex:'#888888',lock:false});PB.sw.length=n;
   const r=Math.random,lockedI=PB.sw.findIndex(s=>s.lock);
   let base;if(lockedI>=0)base=hexOk(PB.sw[lockedI].hex);else{const h=r()*360,L=0.45+r()*0.3;base={L,C:maxC(L,h)*(0.55+r()*0.4),h};PB.sw[0].hex=okHex(base.L,base.C,base.h)}
@@ -1448,6 +1451,9 @@ $('#pbsw').addEventListener('click',e=>{const l=e.target.closest('[data-pl]'),c=
   if(l){const s=PB.sw[+l.dataset.pl];s.lock=!s.lock;pbSave();renderPB()}
   else if(c){const h=PB.sw[+c.dataset.pc].hex.toUpperCase();(navigator.clipboard?navigator.clipboard.writeText(h):Promise.reject()).then(()=>toast(`Copied ${h}`),()=>toast(h))}
   else if(a){const L=hexLab(PB.sw[+a.dataset.pa].hex);setAnchor({L:L[0],a:L[1],b:L[2]});showSec('ref')}});
+$('#pbuse').addEventListener('click',()=>{RS.fit='mine';syncChips('fit','mine');RS.view='recolour';syncChips('rview','recolour');showSec('ref');renderRef();toast('Your reference, repainted in your palette.')});
+$('#abox').addEventListener('click',e=>{if(e.target.closest('#goPB'))showSec('palette')});
+$('#abox').addEventListener('change',e=>{if(e.target.id==='palkeep'){RS.palKeep=e.target.checked;renderRef()}});
 $('#pbcopy').addEventListener('click',()=>{const t=PB.sw.map(s=>s.hex.toUpperCase()).join(', ');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Palette copied'),()=>toast(t))});
 /* pick a colour straight from the reference */
 function pbRef(){const c=$('#pbref');if(!REF||!REF.c)return;const s=scaled(REF.c,520);c.width=s.width;c.height=s.height;c.getContext('2d',{willReadFrequently:true}).drawImage(s,0,0)}
@@ -1497,6 +1503,15 @@ if(G&&ST&&!reduce){try{const tr={trigger:'#s-home .strip',start:'top 20%',end:'b
 /* the sheet and tripod overlays shouldn't scroll the page underneath */
 new MutationObserver(()=>{if(!lenis)return;$('#sheet').hidden&&!LV.focus?lenis.start():lenis.stop()}).observe($('#sheet'),{attributes:true,attributeFilter:['hidden']});
 armReveals($('#s-home'));
+
+/* ---------- recolour the reference with the Palette builder's colours ---------- */
+function palMap(){if(!REF||!refPal||!refPal.length)return null;const P=PB.sw.map(s=>{const q=hexLab(s.hex);return{L:q[0],a:q[1],b:q[2],hex:s.hex}});if(!P.length)return null;
+  const rL=refPal.map(o=>o.L),pL=P.map(p=>p.L),r0=Math.min(...rL),r1=Math.max(...rL),p0=Math.min(...pL),p1=Math.max(...pL);
+  return refPal.map(o=>{const t=r1>r0?(o.L-r0)/(r1-r0):0.5,want=p0+t*(p1-p0);let best=P[0],bd=1e9;
+    P.forEach(p=>{const oc=Math.hypot(o.a,o.b),pc=Math.hypot(p.a,p.b),hp=(oc>8&&pc>8)?angDiff(Math.atan2(o.b,o.a)*R2D,Math.atan2(p.b,p.a)*R2D)/180*12:0,d=Math.abs(p.L-want)+hp;if(d<bd){bd=d;best=p}});return{o,p:best}})}
+function palT(){const M=palMap();if(!M)return(l,a,b)=>[l,a,b];const n=M.length,cL=new Float32Array(n),ca=new Float32Array(n),cb=new Float32Array(n),dL=new Float32Array(n),da=new Float32Array(n),db=new Float32Array(n),keep=RS.palKeep!==false?0.25:0.85;
+  M.forEach(({o,p},i)=>{cL[i]=o.L;ca[i]=o.a;cb[i]=o.b;dL[i]=(p.L-o.L)*keep;da[i]=p.a-o.a;db[i]=p.b-o.b});
+  return(l,a,b)=>{let sw=0,sL=0,sa=0,sb=0;for(let i=0;i<n;i++){const d=(l-cL[i])**2+(a-ca[i])**2+(b-cb[i])**2,w=1/(d*d+40);sw+=w;sL+=w*dL[i];sa+=w*da[i];sb+=w*db[i]}return[l+sL/sw,a+sa/sw,b+sb/sw]}}
 
 /* ================= COURSE: a personal step-by-step painting programme ================= */
 const MED={
