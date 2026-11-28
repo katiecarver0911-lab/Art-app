@@ -775,6 +775,38 @@ main{padding-bottom:40px!important}
 .strip.calm:active{cursor:grabbing}
 .strip.calm .sc{transform-origin:50% 50%;transition:opacity .3s,box-shadow .4s,filter .4s}
 .strip.calm .sc.side{filter:saturate(.85)}
+/* ===== v12 ===== */
+/* giant site title: solid, then see-through where the carousel passes under it */
+.herowrap{position:relative}
+#wm{display:none!important}
+.bigt{position:sticky;top:calc(env(safe-area-inset-top) + 56px);z-index:3;pointer-events:none;display:grid;margin:clamp(10px,3dvh,30px) 0 0;font:400 clamp(84px,25vw,340px)/.82 var(--serif)!important;letter-spacing:-.05em!important;color:var(--ink)}
+.bigt .bt{grid-area:1/1}.bigt em{font-style:italic}
+.bigt .ghost{opacity:.22}
+.bigsub{margin:18px 0 0;font-size:11px;line-height:1.5;text-transform:uppercase;opacity:.7;position:relative;z-index:1}
+@media(min-width:760px){.bigt{font-size:clamp(110px,15.5vw,300px)!important}.bigt br{display:none}.bigsub{text-align:right;margin-top:-1.2em}}
+.herowrap .stage{position:relative;z-index:1}
+/* statement section */
+.statement{margin:34px 0 10px;padding:clamp(20px,4vw,44px);border-radius:30px;background:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.04));border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.07));box-shadow:0 24px 60px -36px rgba(0,0,0,.35)}
+.statement .stk{font-size:11px;text-transform:uppercase;opacity:.65;margin:0 0 10px}
+.statement .manif{margin:0;padding:0;border:0}
+.statement .manif h3{margin-top:8px!important}
+.statement .rebus{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+/* further reading */
+.furth{margin:40px 0 10px;padding:24px 0 0;border-top:1px solid var(--line)}
+.furth>.mono{font-size:11px;text-transform:uppercase;opacity:.65;margin:0}
+.fh{font:400 clamp(30px,7vw,48px)/1.02 var(--serif);letter-spacing:-.02em;margin:6px 0 16px}.fh em{font-style:italic}
+.fbooks{display:grid;gap:12px}@media(min-width:760px){.fbooks{grid-template-columns:1fr 1fr}}
+.fbook{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;padding:12px;border-radius:20px;background:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.04));border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.07));transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.fbook:hover,.fbook:focus-visible{transform:translateY(-3px);box-shadow:0 18px 40px -26px rgba(0,0,0,.45)}
+.fbook:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fcov{aspect-ratio:3/4.1;background:var(--c);color:var(--t);border-radius:2px 6px 6px 2px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 5px 0 0 rgba(0,0,0,.14),0 12px 20px -12px rgba(0,0,0,.5);transform:perspective(500px) rotateY(-14deg);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.fbook:hover .fcov{transform:perspective(500px) rotateY(-26deg)}
+.fcov .mono{font-size:7px;text-transform:uppercase;opacity:.8}.fcov b{font:400 15px/1 var(--serif)}
+.finfo{display:flex;flex-direction:column;gap:4px;color:var(--ink)}.finfo b{font:400 22px/1.05 var(--serif)}.finfo em{font-style:normal;font-size:14px;opacity:.7;line-height:1.4}
+.finfo .mono{font-size:11px;color:var(--acc);margin-top:4px}
+.statement .rb{font:400 clamp(30px,6.4vw,64px)/1.08 var(--serif)!important;letter-spacing:-.02em}
+.bigsub{transition:opacity .2s}
+@media(min-width:760px){.bigsub{margin-top:14px!important;text-align:right}}
 </style>
 </head>
 <body>
@@ -795,7 +827,8 @@ main{padding-bottom:40px!important}
   <div class="rue-bar mono"><span class="wm scatter" id="wm" aria-label="Value and Colour"></span><span class="rue-mid">(Index)</span>
     <nav class="rue-nav" aria-label="Sections"><button data-go="ref">Reference</button><button data-go="paint">Paint</button><button data-go="palette">Palette</button><button data-go="learn">Learn</button></nav></div>
   <p class="rue-intro mono">(01)<br>Explore value, colour<br>and shape. A live coach<br>for the easel, ©2026 studio</p>
-  <div class="stage" id="stage"><div class="stick">
+  <div class="herowrap"><h1 class="bigt" aria-label="Value and colour"><span class="bt solid">Value &amp; <br><em>colour</em></span><span class="bt ghost" aria-hidden="true">Value &amp; <br><em>colour</em></span></h1><p class="bigsub mono">(01) A live coach for the easel.<br>Values, colour and shape. ©2026</p>
+<div class="stage" id="stage"><div class="stick">
   <div class="strip stream calm" id="ribbon" tabindex="0" role="group" aria-label="Tools. Scroll to move through them, then tap the large image to open it"></div>
   <div class="rcap">
     <span class="mono" id="rnum">(01/12)</span>
@@ -806,12 +839,13 @@ main{padding-bottom:40px!important}
     <div class="rprog" id="rprog" aria-hidden="true"><i></i></div>
   </div>
 </div></div>
-  
-<div class="manif" id="manif"><p class="mono">(02) Principle</p><h3>Get the values right and colour can be almost anything. Squint, simplify, then paint what you see, not what you know.</h3></div>
+</div>
+  <section class="statement" aria-label="Studio statement"><p class="mono stk">(02) Studio statement</p><div class="manif" id="manif"><p class="mono">Principle</p><h3>Get the values right and colour can be almost anything. Squint, simplify, then paint what you see, not what you know.</h3></div>
 
-  <div class="rebus"><p class="mono">(03) Method</p>
+  <div class="rebus"><p class="mono">Method</p>
     <p class="rb">Squint <img src="https://images.unsplash.com/photo-1605007622549-018572089f27?auto=format&fit=crop&w=220&q=70" alt="" onerror="this.remove()"> at the light, block in <img src="https://images.unsplash.com/photo-1526389157-6a5cc2bb4afa?auto=format&fit=crop&w=220&q=70" alt="" onerror="this.remove()"> big shapes, mix <img src="https://images.unsplash.com/photo-1613574714687-c33b9e90200d?auto=format&fit=crop&w=220&q=70" alt="" onerror="this.remove()"> with intent, then check it <img src="https://images.unsplash.com/photo-1752649935415-40b1f0a7abd1?auto=format&fit=crop&w=220&q=70" alt="" onerror="this.remove()"> live.</p></div>
 
+  </section>
   <div class="hm-foot">
     <div><p class="mono" style="margin-bottom:10px">(04) Begin</p><p>Live value and colour feedback while you paint. Your phone sits on a tripod, your reference stays on screen, and every image above opens a tool.</p>
       <div class="acts"><label class="btn pri">Add reference<input id="hcam" type="file" accept="image/*" hidden></label><button class="btn dark" id="hStart">Start painting</button></div></div>
@@ -880,6 +914,7 @@ main{padding-bottom:40px!important}
       </div>
     </div>
   </div>
+<aside class="furth" id="furth-ref"></aside>
 </section>
 
 <!-- PAINT LIVE -->
@@ -913,6 +948,7 @@ main{padding-bottom:40px!important}
       <div class="card ai" data-ai hidden><h3>Ask Claude</h3><p class="lead">A written critique comparing this stage of your painting with the reference.</p><button class="btn dark" id="laskai">Critique against reference</button><div class="aiout" id="laiout"></div></div>
     </div>
   </div>
+<aside class="furth" id="furth-paint"></aside>
 </section>
 
 <!-- LEARN -->
@@ -951,6 +987,7 @@ main{padding-bottom:40px!important}
         <p class="tip"><a href="#" id="pblearn">Learn how colour harmony works →</a></p></div>
     </div>
   </div>
+<aside class="furth" id="furth-palette"></aside>
 </section>
 <!-- THEORY -->
 <section class="sec" id="s-theory" data-mode="theory" hidden>
@@ -2011,6 +2048,20 @@ $('#drawer').addEventListener('click',e=>{if(e.target.classList.contains('dbg')|
   if(e.target.closest('#dbw')){setBW(!document.documentElement.classList.contains('bw'))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drawer').hidden)closeDrawer()});
 try{$('#dwho').textContent=me().n}catch(e){}
+
+/* ---------- "further reading" books at the bottom of each tool page ---------- */
+const FURTHER={orig:['elements','light-col'],values:['value','light'],notan:['value','composition'],shapes:['composition','principles'],chroma:['hvc','contrast'],recolour:['harmony','gamut'],paint:['value','edges'],palette:['wheel','harmony']};
+function furtherHTML(ids,lead){return`<p class="mono">(Further reading) From the library</p><h3 class="fh">${lead}</h3><div class="fbooks">${ids.map(id=>{const t=TOPICS.find(x=>x.id===id);if(!t)return'';const i=TOPICS.indexOf(t),[c,tc]=BOOKC[(hsh(t.id)+i*5)%BOOKC.length];
+  return`<button class="fbook" data-fbook="${id}"><span class="fcov" style="--c:${c};--t:${tc}"><span class="mono">${t.g==='art'?'Art theory':'Colour theory'}</span><b>${esc(t.n)}</b></span><span class="finfo"><b>${esc(t.n)}</b><em>${esc(t.s)}</em><span class="mono">Open the book →</span></span></button>`}).join('')}</div>`}
+function furtherRef(){const el=$('#furth-ref');if(!el)return;const v=RS.view||'values',names={orig:'your reference',values:'values',notan:'notan',shapes:'shapes',chroma:'chroma',recolour:'palettes'};el.innerHTML=furtherHTML(FURTHER[v]||FURTHER.values,`Want to know more about <em>${names[v]||'this'}</em>?`)}
+{const _r=renderRef;renderRef=function(...a){const x=_r(...a);try{furtherRef()}catch(e){}return x}}
+try{$('#furth-paint').innerHTML=furtherHTML(FURTHER.paint,'Reading your painting’s <em>values</em>');$('#furth-palette').innerHTML=furtherHTML(FURTHER.palette,'Why some colours <em>belong</em>')}catch(e){}
+try{furtherRef()}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fbook]');if(b)openTopic(b.dataset.fbook)});
+/* the big site title goes see-through where the carousel slides under it */
+function updBigT(){const t=$('.bigt .solid'),s=$('#ribbon');if(!t||!s)return;const r=t.getBoundingClientRect(),q=s.getBoundingClientRect();const cut=Math.max(0,Math.min(r.height,r.bottom-q.top));t.style.clipPath=cut>0.5?`inset(0 0 ${cut.toFixed(1)}px 0)`:'';const b=$('.bigsub');if(b){const br=b.getBoundingClientRect();b.style.opacity=Math.max(0,Math.min(1,(br.top-r.bottom+8)/30)).toFixed(2)}}
+{const _f=ribFrame;ribFrame=function(t){_f(t);updBigT()}}
+addEventListener('scroll',()=>requestAnimationFrame(updBigT),{passive:true});
 
 let course=null;try{course=JSON.parse(store.get('vcs-course'))}catch(e){}if(!course||!MED[course.med])course=null;
 const saveCourse=()=>store.set('vcs-course',JSON.stringify(course));
