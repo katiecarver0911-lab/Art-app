@@ -601,6 +601,9 @@ html body{--line:light-dark(rgba(46,44,41,.13),rgba(236,232,226,.12))}
 .mypal{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}.mpsw{display:flex;border-radius:12px;overflow:hidden;height:44px;border:1px solid var(--line)}.mpsw i{flex:1}
 .seg[hidden]{display:none!important}
 @media(max-width:760px){.pbacts{flex-wrap:wrap}.pbacts #pbuse{flex:1 1 100%;order:3}}
+.rcp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:4px}.rp{display:inline-flex;align-items:center;gap:4px;font:600 12px 'IBM Plex Mono',monospace}.rp i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}.rpp{opacity:.45;font-size:12px;margin:0 2px}
+.pbmix{margin-top:16px}.pbmix .mono{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:0 0 8px}
+.lad{display:flex;border-radius:10px;overflow:hidden;margin-bottom:6px;border:1px solid var(--line)}.lad span{flex:1;height:34px;display:grid;place-items:center;font:600 11px 'IBM Plex Mono',monospace}
 </style>
 </head>
 <body>
@@ -757,7 +760,7 @@ html body{--line:light-dark(rgba(46,44,41,.13),rgba(236,232,226,.12))}
   <div class="pbwrap">
     <div>
       <div class="pbsw" id="pbsw"></div>
-      <div class="pbval" id="pbval" aria-label="Values of the palette in greyscale"></div>
+      <div class="pbval" id="pbval" aria-label="Values of the palette in greyscale"></div><div class="pbmix" id="pbmix"></div>
       <p class="note">Greyscale strip: the value of each colour. Press the space bar or tap Shuffle for new colours. Tap a swatch to edit it.</p>
     </div>
     <div>
@@ -984,10 +987,10 @@ function renderRef(){if(!REF)return;const cv=$('#rcv'),v=RS.hold?'orig':RS.view;
   const T=makeT();
   $('#rpal').innerHTML=refPal.map((o,i)=>`<button class="swb ${RS.target===o?'sel':''}" data-i="${i}" aria-label="${o.hex}, value ${V(o.L)}"><span style="background:${o.hex}"></span>V ${V(o.L)} · ${pct(o.w)}</button>`).join('');
   const an=RS.anchor,tg=RS.target;
-  $('#abox').innerHTML=RS.fit==='mine'?`<div class="mypal"><p class="mono">Your palette from the Palette builder</p><div class="mpsw">${PB.sw.map(s=>`<i style="background:${s.hex}" title="${s.hex}"></i>`).join('')}</div><label class="acchk"><input type="checkbox" id="palkeep" ${RS.palKeep!==false?'checked':''}> Keep my reference’s values</label><button class="btn sm" id="goPB">Change palette →</button></div>`:an?`<div class="anchor"><div class="big" style="background:${an.hex}"></div><span class="arr">→</span><div class="big" style="background:${tg?tg.hex:'transparent'}"></div><p><b>Your paint ${an.hex}</b><br>value ${V(an.L)}, chroma ${Math.round(an.C)}, ${describe(an.C,an.h)}.${tg?` Replaces ${tg.hex} (value ${V(tg.L)}).`:''}</p></div>`:`<div class="anchor"><div class="big" style="background:repeating-linear-gradient(45deg,var(--card2) 0 6px,var(--line) 6px 12px)"></div><p>No anchor paint yet. The sliders below still adjust the whole palette.</p></div>`;
+  $('#abox').innerHTML=RS.fit==='mine'?`<div class="mypal"><p class="mono">Your paints, light to dark, plus white for mixing</p><div class="mpsw">${[...PB.sw.map(s=>s.hex),WHITE.hex].sort((x,y)=>hexLab(y)[0]-hexLab(x)[0]).map(h=>`<i style="background:${h}" title="${h===WHITE.hex?'White':h}"></i>`).join('')}</div><label class="acchk"><input type="checkbox" id="palkeep" ${RS.palKeep!==false?'checked':''}> Keep my reference’s values</label><button class="btn sm" id="goPB">Change palette →</button></div>`:an?`<div class="anchor"><div class="big" style="background:${an.hex}"></div><span class="arr">→</span><div class="big" style="background:${tg?tg.hex:'transparent'}"></div><p><b>Your paint ${an.hex}</b><br>value ${V(an.L)}, chroma ${Math.round(an.C)}, ${describe(an.C,an.h)}.${tg?` Replaces ${tg.hex} (value ${V(tg.L)}).`:''}</p></div>`:`<div class="anchor"><div class="big" style="background:repeating-linear-gradient(45deg,var(--card2) 0 6px,var(--line) 6px 12px)"></div><p>No anchor paint yet. The sliders below still adjust the whole palette.</p></div>`;
   $('#schemeRow').hidden=RS.fit!=='harmony';
-  $('#fittip').textContent=RS.fit==='mine'?'Each reference colour is matched to a palette colour with a similar value, so the picture keeps its light and dark design.':RS.fit==='near'?'Only colours near the replaced one move; the rest stay as they are.':RS.fit==='rekey'?'Every colour rotates and changes intensity by the same amount, like a colour grade.':'Every colour is pulled onto a colour scheme built from your paint.';
-  $('#npal').innerHTML=refPal.map(o=>{const q=T(o.L,o.a,o.b),nw=sw({L:q[0],a:q[1],b:q[2],w:o.w});return`<div class="mix"><i style="background:${o.hex}"></i><span class="mute">→</span><i style="background:${nw.hex}"></i><span><b>${nw.hex}</b> · V ${V(nw.L)}<br><em>${mixHint(o,nw)}</em></span></div>`}).join('');
+  $('#fittip').textContent=RS.fit==='mine'?'Every colour is the nearest one you can actually mix from your paints and white, matched on value first, so the light and dark design stays the same. The list below gives the recipe for each.':RS.fit==='near'?'Only colours near the replaced one move; the rest stay as they are.':RS.fit==='rekey'?'Every colour rotates and changes intensity by the same amount, like a colour grade.':'Every colour is pulled onto a colour scheme built from your paint.';
+  $('#npal').innerHTML=RS.fit==='mine'?npalMine():refPal.map(o=>{const q=T(o.L,o.a,o.b),nw=sw({L:q[0],a:q[1],b:q[2],w:o.w});return`<div class="mix"><i style="background:${o.hex}"></i><span class="mute">→</span><i style="background:${nw.hex}"></i><span><b>${nw.hex}</b> · V ${V(nw.L)}<br><em>${mixHint(o,nw)}</em></span></div>`}).join('');
   $('#rfind').innerHTML=fl(critFinds(REF.stats))}
 const refRender=()=>later(renderRef);
 function setAnchor(lab){if(RS.fit==='mine'){RS.fit='near';syncChips('fit','near')}RS.anchor=sw({...lab,w:1});if(!RS.manual||!RS.target)RS.target=autoTarget(RS.anchor);RS.view='recolour';syncChips('rview','recolour');renderRef();toast('Palette rebuilt around your paint. Tap another reference colour to change which one it replaces.')}
@@ -1410,6 +1413,7 @@ const SCHEMES={auto:['Surprise me','A different harmony each shuffle.'],analogou
 const OFFS={analogous:[0,-30,30,-55,55],complementary:[0,180,180,0],split:[0,150,210],triadic:[0,120,240],square:[0,90,180,270],mono:[0]};
 let PB;try{PB=JSON.parse(store.get('vcs-pb'))}catch(e){}
 if(!PB||!Array.isArray(PB.sw))PB={n:5,scheme:'auto',used:'analogous',sw:[{hex:'#e0803c',lock:true},{hex:'#f2c27b',lock:false},{hex:'#7a4a6e',lock:false},{hex:'#2e2a3d',lock:false},{hex:'#4f7f99',lock:false}]};
+if(PB&&PB.sw)pbSortV();
 const pbSave=()=>{store.set('vcs-pb',JSON.stringify(PB));if(RS.fit==='mine'){REF&&(REF.prev=REF.prev);thumbDirty=true;refRender()}};
 function pbShuffle(){const n=PB.n;while(PB.sw.length<n)PB.sw.push({hex:'#888888',lock:false});PB.sw.length=n;
   const r=Math.random,lockedI=PB.sw.findIndex(s=>s.lock);
@@ -1424,12 +1428,12 @@ function pbShuffle(){const n=PB.n;while(PB.sw.length<n)PB.sw.push({hex:'#888888'
     /* hues far from yours are greyed so your colour stays the star */
     let C=gray?0.02+r()*0.05:far?Math.min(cap,base.C*(0.25+r()*0.45)):cap*(0.35+r()*0.6);if(r()<0.18&&free.length>2)C=Math.min(C,0.025+r()*0.03);
     PB.sw[i].hex=okHex(L,C,h)});
-  pbSave();renderPB()}
+  pbSortV();pbSave();renderPB()}
 function wheelSVG(){const pts=PB.sw.map(s=>{const o=hexOk(s.hex),rr=Math.min(1,o.C/0.3)*100;return{x:130+rr*Math.cos(rad(o.h-90)),y:130+rr*Math.sin(rad(o.h-90)),hex:s.hex,lock:s.lock}});
   let ring='';for(let a=0;a<360;a+=10){ring+=`<path d="M${130+118*Math.cos(rad(a-90))} ${130+118*Math.sin(rad(a-90))}A118 118 0 0 1 ${130+118*Math.cos(rad(a+10.5-90))} ${130+118*Math.sin(rad(a+10.5-90))}" stroke="${okHex(0.72,0.13,a)}" stroke-width="12" fill="none"/>`}
   return`<circle cx="130" cy="130" r="104" fill="var(--card2)"/>${ring}<circle cx="130" cy="130" r="3" fill="var(--mute)"/>`+pts.map(p=>`<line x1="130" y1="130" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="var(--line)" stroke-width="1.5"/>`).join('')+pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.lock?11:9}" fill="${p.hex}" stroke="${p.lock?'var(--ink)':'#fff'}" stroke-width="${p.lock?3:2}"/>`).join('')}
 const LOCKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',UNLOCKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
-function renderPB(){const ink=h=>hexLab(h)[0]>60?'#141518':'#fff';
+function renderPB(){later(renderLadder);const ink=h=>hexLab(h)[0]>60?'#141518':'#fff';
   $('#pbsw').innerHTML=PB.sw.map((s,i)=>`<div class="pbs${s.lock?' locked':''}" style="background:${s.hex};color:${ink(s.hex)}"><label class="pbpick" title="Change this colour"><input type="color" value="${s.hex}" data-pi="${i}" aria-label="Change colour ${i+1}"></label>
     <button class="pblock" data-pl="${i}" aria-pressed="${s.lock}" aria-label="${s.lock?'Unlock':'Lock'} colour ${i+1}">${s.lock?LOCKI:UNLOCKI}<span>${s.lock?'Locked':'Lock'}</span></button>
     <div class="pbinfo"><button class="pbhex" data-pc="${i}" title="Copy hex">${s.hex.toUpperCase()}</button><span>Value ${hexVal(s.hex).toFixed(1)}</span><button class="pbanc" data-pa="${i}">Use as paint</button></div></div>`).join('');
@@ -1451,6 +1455,7 @@ $('#pbsw').addEventListener('click',e=>{const l=e.target.closest('[data-pl]'),c=
   if(l){const s=PB.sw[+l.dataset.pl];s.lock=!s.lock;pbSave();renderPB()}
   else if(c){const h=PB.sw[+c.dataset.pc].hex.toUpperCase();(navigator.clipboard?navigator.clipboard.writeText(h):Promise.reject()).then(()=>toast(`Copied ${h}`),()=>toast(h))}
   else if(a){const L=hexLab(PB.sw[+a.dataset.pa].hex);setAnchor({L:L[0],a:L[1],b:L[2]});showSec('ref')}});
+$('#pbsw').addEventListener('change',e=>{if(e.target.closest('[data-pi]')){pbSortV();pbSave();renderPB()}});
 $('#pbuse').addEventListener('click',()=>{RS.fit='mine';syncChips('fit','mine');RS.view='recolour';syncChips('rview','recolour');showSec('ref');renderRef();toast('Your reference, repainted in your palette.')});
 $('#abox').addEventListener('click',e=>{if(e.target.closest('#goPB'))showSec('palette')});
 $('#abox').addEventListener('change',e=>{if(e.target.id==='palkeep'){RS.palKeep=e.target.checked;renderRef()}});
@@ -1504,14 +1509,36 @@ if(G&&ST&&!reduce){try{const tr={trigger:'#s-home .strip',start:'top 20%',end:'b
 new MutationObserver(()=>{if(!lenis)return;$('#sheet').hidden&&!LV.focus?lenis.start():lenis.stop()}).observe($('#sheet'),{attributes:true,attributeFilter:['hidden']});
 armReveals($('#s-home'));
 
-/* ---------- recolour the reference with the Palette builder's colours ---------- */
-function palMap(){if(!REF||!refPal||!refPal.length)return null;const P=PB.sw.map(s=>{const q=hexLab(s.hex);return{L:q[0],a:q[1],b:q[2],hex:s.hex}});if(!P.length)return null;
-  const rL=refPal.map(o=>o.L),pL=P.map(p=>p.L),r0=Math.min(...rL),r1=Math.max(...rL),p0=Math.min(...pL),p1=Math.max(...pL);
-  return refPal.map(o=>{const t=r1>r0?(o.L-r0)/(r1-r0):0.5,want=p0+t*(p1-p0);let best=P[0],bd=1e9;
-    P.forEach(p=>{const oc=Math.hypot(o.a,o.b),pc=Math.hypot(p.a,p.b),hp=(oc>8&&pc>8)?angDiff(Math.atan2(o.b,o.a)*R2D,Math.atan2(p.b,p.a)*R2D)/180*12:0,d=Math.abs(p.L-want)+hp;if(d<bd){bd=d;best=p}});return{o,p:best}})}
-function palT(){const M=palMap();if(!M)return(l,a,b)=>[l,a,b];const n=M.length,cL=new Float32Array(n),ca=new Float32Array(n),cb=new Float32Array(n),dL=new Float32Array(n),da=new Float32Array(n),db=new Float32Array(n),keep=RS.palKeep!==false?0.25:0.85;
-  M.forEach(({o,p},i)=>{cL[i]=o.L;ca[i]=o.a;cb[i]=o.b;dL[i]=(p.L-o.L)*keep;da[i]=p.a-o.a;db[i]=p.b-o.b});
+/* ---------- real-paint mixing: palette paints + titanium white ---------- */
+const WHITE={hex:'#f4f2ec',name:'White'};
+const plin=v=>{v/=255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4},punl=v=>Math.max(0,Math.min(255,Math.round(255*(v<=0.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-0.055))));
+const refl=hex=>hexRgb(hex).map(c=>Math.max(0.003,plin(c)));
+/* subtractive-style mix: weighted geometric mean of reflectance, softened with a little additive mixing */
+function mixHex(parts){const tot=parts.reduce((s,p)=>s+p[1],0),R=[0,0,0],A=[0,0,0];parts.forEach(([hex,w])=>{const r=refl(hex);for(let c=0;c<3;c++){R[c]+=Math.log(r[c])*w/tot;A[c]+=r[c]*w/tot}});
+  return hex(...[0,1,2].map(c=>punl(Math.exp(R[c])*0.8+A[c]*0.2)))}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const paintName=h=>{if(h===WHITE.hex)return'white';const q=hexLab(h),C=Math.hypot(q[1],q[2]);return C<8?(q[0]<35?'dark grey':'grey'):hueName((Math.atan2(q[2],q[1])*R2D+360)%360)};
+let MIXC=null,MIXKEY='';
+function mixCands(){const key=PB.sw.map(s=>s.hex).join();if(MIXKEY===key&&MIXC)return MIXC;MIXKEY=key;
+  const P=[...new Set(PB.sw.map(s=>s.hex.toLowerCase()))],all=[...P,WHITE.hex],C=[];
+  const add=parts=>{const g=parts.reduce((a,p)=>gcd(a,p[1]),0),pp=parts.filter(p=>p[1]>0).map(p=>[p[0],p[1]/g]).sort((x,y)=>y[1]-x[1]),h=pp.length===1?pp[0][0]:mixHex(pp),q=hexLab(h);C.push({hex:h,L:q[0],a:q[1],b:q[2],parts:pp})};
+  all.forEach(h=>add([[h,1]]));
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)for(let k=1;k<8;k++)add([[all[i],k],[all[j],8-k]]);
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)for(let a=1;a<=3;a++)for(let b=1;b<=3;b++)for(let w=1;w<=4;w++)if(a+b+w<=7)add([[P[i],a],[P[j],b],[WHITE.hex,w]]);
+  return MIXC=C}
+const recipe=m=>m.parts.length===1?(m.parts[0][0]===WHITE.hex?'Pure white':'Straight from the tube'):m.parts.map(([h,n])=>`${n} part${n>1?'s':''} ${paintName(h)}`).join(' + ');
+const recipeHTML=m=>m.parts.map(([h,n])=>`<span class="rp"><i style="background:${h}"></i>${n}</span>`).join('<span class="rpp">+</span>');
+function palMap(){if(!REF||!refPal||!refPal.length||!PB.sw.length)return null;const C=mixCands(),wl=RS.palKeep!==false?5:1.2;
+  return refPal.map(o=>{let best=C[0],bd=1e12;for(const m of C){const d=wl*(m.L-o.L)**2+(m.a-o.a)**2+(m.b-o.b)**2;if(d<bd){bd=d;best=m}}return{o,m:best}})}
+function palT(){const M=palMap();if(!M)return(l,a,b)=>[l,a,b];const n=M.length,cL=new Float32Array(n),ca=new Float32Array(n),cb=new Float32Array(n),dL=new Float32Array(n),da=new Float32Array(n),db=new Float32Array(n);
+  M.forEach(({o,m},i)=>{cL[i]=o.L;ca[i]=o.a;cb[i]=o.b;dL[i]=m.L-o.L;da[i]=m.a-o.a;db[i]=m.b-o.b});
   return(l,a,b)=>{let sw=0,sL=0,sa=0,sb=0;for(let i=0;i<n;i++){const d=(l-cL[i])**2+(a-ca[i])**2+(b-cb[i])**2,w=1/(d*d+40);sw+=w;sL+=w*dL[i];sa+=w*da[i];sb+=w*db[i]}return[l+sL/sw,a+sa/sw,b+sb/sw]}}
+function npalMine(){const M=palMap();if(!M)return'';return M.slice().sort((x,y)=>y.o.L-x.o.L).map(({o,m})=>`<div class="mix mixr"><i style="background:${o.hex}"></i><span class="mute">→</span><i style="background:${m.hex}"></i><span><b>V ${V(m.L)}</b> · ${esc(recipe(m))}<br><span class="rcp">${recipeHTML(m)}</span></span></div>`).join('')}
+/* mixing ladder in the palette builder: tints with white, the paint, shades with the darkest paint */
+function renderLadder(){const el=$('#pbmix');if(!el)return;const P=PB.sw.map(s=>s.hex.toLowerCase()),dk=P.slice().sort((x,y)=>hexLab(x)[0]-hexLab(y)[0])[0];
+  el.innerHTML=`<p class="mono">Mixing ladder · light to dark</p>`+P.map(h=>{const steps=[[[WHITE.hex,3],[h,1]],[[WHITE.hex,1],[h,1]],[[h,3],[WHITE.hex,1]],[[h,1]]];if(h!==dk&&hexLab(dk)[0]<hexLab(h)[0]-8)steps.push([[h,3],[dk,1]],[[h,1],[dk,1]]);
+    return`<div class="lad">${steps.map(p=>{const x=p.length===1?p[0][0]:mixHex(p),v=V(hexLab(x)[0]);return`<span style="background:${x};color:${hexLab(x)[0]>60?'#141518':'#fff'}" title="${esc(recipe({parts:p}))}">${v}</span>`}).join('')}</div>`}).join('')+`<p class="tip">Each row is one paint: mixed with white on the left, pure in the middle${P.length>1?', and darkened with your darkest paint on the right':''}. Numbers are values from 0 (black) to 10 (white).</p>`}
+function pbSortV(){PB.sw.sort((x,y)=>hexLab(y.hex)[0]-hexLab(x.hex)[0])}
 
 /* ================= COURSE: a personal step-by-step painting programme ================= */
 const MED={
