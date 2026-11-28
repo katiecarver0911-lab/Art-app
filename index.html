@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADcUlEQVR4Xu3cPW4UWRSA0fJoYrbARpwgkZj9kBAQEJCwH5wgkTgjJCFlC6wAodZIVmNe/XzlqTY6J373dgefbmd99e3rlwm2+mfrIPwiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJP+m6Udw/eJmvPXu8+2Gj3395t146sP7t2vX3n66G4/cvLxeu3Oapo8/no+nXj37vmHtI7m6nL/5nU3nvuUZzaZz38KMZtO5b3lGs+ncdyEZXcpP2Kp6pmnp+1X1TNOi96vqmaal71fVs+RQ/T8uIqC19ZzMTq2t52Q8tbaek9mptfWcbJva1/EBzXYwMJjdVs+4odkOBgazpYMyu4uDAyr1DO5QqedPDZV6BneoF9A3FAcHxFN3ZED9/Dx4hPr5+f0I9fPz4BHa63jstWeDIwPiLyAgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIjkyoLvPt+m7/+dsz4f3b3dZe3/PzcvrXXae7Xn17Psua/fas8GRAfEXODigfoQe3NCP0O8b+hF6cEM/Hn1DcXBA05QaGvRXGvrTbGloMFsKKLO7OD6gzQ3NXq9tDY2ntjU0O7Wtg21T+7qIgDY0NFvPydqGlryfreHMwvdra1j7/pFcffv65ZFWb3P94mY8uDCdM6/fvBuvXZLOmdtPd+OdC9M58/HH8/HaC0nn5OIC4mm5lJ8wnigBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJD8BGDGnV3t6FzIAAAAASUVORK5CYII=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
+<style>.dvh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* VOICE: a sleek, quiet studio app — confident, minimal, encouraging.
    IDEA: a camera-and-editing app crossed with a painter's N5 grey viewing board.
    PICTURE: the image on a neutral mid-grey stage fills each section; controls float as clean cards.
@@ -695,6 +695,79 @@ h2 em,h3 em,.ch em{font-style:italic;font-family:var(--serif)}
 .rue-intro{display:none}
 .strip.stream .sc.behind{filter:saturate(.9)}
 @media(max-width:700px){.hero{font-size:clamp(46px,14vw,74px);justify-content:flex-start;padding-top:12%}}
+/* ===== v11 ===== */
+/* side drawer replaces the tab bar */
+.rail{display:none!important}
+body>.avbtn:not(.indraw),.avbtn:not(.indraw){display:none!important}
+main{padding-bottom:40px!important}
+.menubtn{position:fixed;z-index:96;top:calc(env(safe-area-inset-top) + 10px);right:64px;width:44px;height:44px;border-radius:50%;border:1px solid light-dark(rgba(255,255,255,.85),rgba(255,255,255,.1));background:light-dark(rgba(248,248,246,.8),rgba(30,30,30,.8));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-content:center;gap:5px;cursor:pointer;color:var(--ink)}
+.menubtn span{display:block;width:18px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.menubtn.on span:first-child{transform:translateY(3.25px) rotate(45deg)}.menubtn.on span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:95}.drawer[hidden]{display:none!important}
+.dbg{position:absolute;inset:0;background:rgba(20,20,20,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dpanel{position:absolute;top:0;right:0;bottom:0;width:min(440px,88vw);background:light-dark(#efeeeb,#161616);color:var(--ink);padding:calc(env(safe-area-inset-top) + 18px) 22px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;overflow-y:auto;box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);border-radius:26px 0 0 26px}
+.dtop{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-right:60px}
+.dtop .mono{font-size:11px;text-transform:uppercase;opacity:.6}
+.dclose{all:unset;cursor:pointer;font-size:11px;text-transform:uppercase;padding:10px 0;opacity:.7}
+.dlist{list-style:none;margin:16px 0 18px;padding:0;flex:1}
+.dlist button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.dlist .mono{font-size:11px;opacity:.5}
+.dlist b{font:400 clamp(30px,8.5vw,40px)/1.02 var(--serif);letter-spacing:-.02em}
+.dlist b em{font-style:italic}
+.dlist .dsub{grid-column:2;font:400 13px "Inter Tight",sans-serif;font-style:normal;opacity:.55;margin-top:2px}
+.dlist button.cur b{color:var(--acc)}.dlist button.cur .mono{opacity:1;color:var(--acc)}
+.dlist button:hover b{font-style:italic}
+.dfoot{display:flex;flex-direction:column;gap:10px}
+.dsearch,.dbw{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font:500 15px "Inter Tight",sans-serif}
+.dsearch{background:var(--acc);color:#fff;border-color:var(--acc)}
+.dperson{display:flex;align-items:center;gap:12px;padding:6px 0}
+.dperson .avbtn.indraw{position:static;display:grid!important}
+.dperson b{display:block;font:400 22px var(--serif)}.dperson em{font-style:normal;font-size:12px;opacity:.6}
+/* calm scroll carousel */
+.stage{height:calc(12 * 46svh + 100svh);margin:0 calc(-1*clamp(14px,3vw,40px))}
+.stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;overflow:hidden;padding:0 clamp(14px,3vw,40px)}
+.strip.stream.calm{flex:1;height:auto!important;min-height:0;margin:0 calc(-1*clamp(14px,3vw,40px));perspective:1300px;touch-action:pan-y;cursor:default}
+.strip.calm .sc{border-radius:10px;box-shadow:0 30px 60px -34px rgba(0,0,0,.55)}
+.strip.calm .sc.act{box-shadow:0 40px 70px -36px rgba(0,0,0,.6)}
+.stick .rcap{flex:none;border-bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 18px);margin-top:0;position:relative}
+.rroll{position:relative;height:clamp(54px,13vw,110px);overflow:hidden;margin:4px 0 2px}
+.rt{position:absolute;left:0;top:0;white-space:nowrap;font:400 clamp(50px,12.5vw,104px)/1 var(--serif);letter-spacing:-.03em;will-change:transform,opacity}
+.rprog{grid-column:1/-1;height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:12px}
+.rprog i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(.08)}
+/* 3D book */
+.bookov{position:fixed;inset:0;z-index:92;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.bookov[hidden]{display:none!important}
+.bkbg{position:fixed;inset:0;background:light-dark(rgba(238,237,234,.94),rgba(18,18,18,.94));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.bkx{position:fixed;z-index:3;top:calc(env(safe-area-inset-top) + 12px);left:14px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:light-dark(rgba(255,255,255,.7),rgba(40,40,40,.8));font:500 13px "Inter Tight",sans-serif;color:var(--ink);cursor:pointer}
+.bkstage{position:relative;perspective:1800px;display:flex;justify-content:center;padding:calc(env(safe-area-inset-top) + 74px) 0 10px}
+.bk3d{position:relative;width:min(300px,74vw);aspect-ratio:3/4.1;transform-style:preserve-3d}
+@media(min-width:760px){.bk3d{width:min(330px,30vw);margin-right:min(330px,30vw)}.bkstage{justify-content:center}}
+.bkpage{position:absolute;inset:0;background:light-dark(#fbfaf7,#202020);border-radius:2px 8px 8px 2px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.45;color:var(--ink);box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.35),0 30px 60px -30px rgba(0,0,0,.5);overflow:hidden}
+.bkpage h3{font:400 23px/1.08 var(--serif);margin:0}.bkpage p{margin:0}
+.bkpage .mono{font-size:10px;text-transform:uppercase;opacity:.6;margin:0}
+.bkpage dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0;font-size:12.5px;border-top:1px solid var(--line);padding-top:6px}
+.bkpage dt{font:500 10px/1.6 "IBM Plex Mono",monospace;text-transform:uppercase;opacity:.6}.bkpage dd{margin:0}
+.bkhint{margin-top:auto!important;color:var(--acc);opacity:1!important}
+.bkcover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d}
+.bkfront,.bkback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 8px 8px 2px}
+.bkfront{background:var(--c);color:var(--t);padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 10px 0 0 rgba(0,0,0,.14),inset 12px 0 16px -6px rgba(0,0,0,.25),0 30px 60px -30px rgba(0,0,0,.55)}
+.bkfront b{font:400 clamp(34px,9vw,46px)/.98 var(--serif);letter-spacing:-.02em}
+.bkfront .mono{font-size:10px;text-transform:uppercase;opacity:.8}
+.bkfront i{height:52px;margin:0 -18px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 9px);opacity:.2}
+.bkback{transform:rotateY(180deg);background:color-mix(in oklab,var(--c) 22%,#f6f3ec);color:#2a2622;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;border-radius:8px 2px 2px 8px;box-shadow:inset -14px 0 18px -14px rgba(0,0,0,.35)}
+.bkback p{font:400 italic 26px var(--serif);margin:0}.bkback .mono{font-size:10px;text-transform:uppercase;opacity:.6}
+.bkdetail{position:relative;max-width:760px;margin:20px auto 0;padding:0 20px calc(env(safe-area-inset-bottom) + 60px);color:var(--ink)}
+.bkdetail>.mono{font-size:11px;text-transform:uppercase;opacity:.6;margin:12px 0 0}
+.bkdetail h2{font-size:clamp(40px,10vw,64px)!important;margin:4px 0 14px!important}
+.bkdetail .thb{display:block}
+.bkdetail h4{font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;opacity:.65;margin:22px 0 8px}
+.bkdetail ul{padding-left:20px;line-height:1.55}.bkdetail p{line-height:1.6}
+#s-theory #thlist,#thpick{display:none!important}
+#rtitle[hidden]{display:none!important}
+.dclose{visibility:hidden}
+.bookov::after{content:'';position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 70px);background:linear-gradient(light-dark(rgba(238,237,234,.96),rgba(18,18,18,.96)) 55%,transparent);z-index:2;pointer-events:none}
+.shell{grid-template-columns:minmax(0,1fr)!important}
+@media(min-width:701px){.stick .rcap{grid-template-columns:minmax(0,1fr) auto}.stick #rnum{grid-row:1;grid-column:1}.stick .rroll{grid-row:2;grid-column:1/-1}.stick .rmask{grid-row:3;grid-column:1}.stick .rcap-r{grid-row:3;grid-column:2;align-self:end}.stick .rcred{grid-row:4;grid-column:1}.stick .rprog{grid-row:5}}
 </style>
 </head>
 <body>
@@ -715,14 +788,19 @@ h2 em,h3 em,.ch em{font-style:italic;font-family:var(--serif)}
   <div class="rue-bar mono"><span class="wm scatter" id="wm" aria-label="Value and Colour"></span><span class="rue-mid">(Index)</span>
     <nav class="rue-nav" aria-label="Sections"><button data-go="ref">Reference</button><button data-go="paint">Paint</button><button data-go="palette">Palette</button><button data-go="learn">Learn</button></nav></div>
   <p class="rue-intro mono">(01)<br>Explore value, colour<br>and shape. A live coach<br>for the easel, ©2026 studio</p>
-  <div class="stage"><h1 class="hero"><span>See your</span><small>(01) A live coach for the easel · values, colour and shape</small><span>painting <em>clearly</em>.</span></h1><div class="strip stream" id="ribbon" tabindex="0" role="group" aria-label="Tools. Swipe, or use the arrow keys, then tap the large image to open it"></div></div>
+  <div class="stage" id="stage"><div class="stick">
+  <div class="strip stream calm" id="ribbon" tabindex="0" role="group" aria-label="Tools. Scroll to move through them, then tap the large image to open it"></div>
   <div class="rcap">
-    <div class="rcap-l"><span class="mono" id="rnum">(01/12)</span><div class="rmask"><h2 id="rtitle">Values</h2></div><div class="rmask"><p id="rline"></p></div></div>
+    <span class="mono" id="rnum">(01/12)</span>
+    <div class="rroll" id="rroll" aria-hidden="true"></div><h2 id="rtitle" hidden>Values</h2>
+    <div class="rmask"><p id="rline"></p></div>
     <div class="rcap-r"><button class="mono rbtn" id="rprev" aria-label="Previous">(Prev)</button><button class="mono rbtn" id="rnext" aria-label="Next">(Next)</button><button class="rgo" id="rgo">Open <span aria-hidden="true">→</span></button></div>
     <span class="mono rcred" id="rcred"></span>
+    <div class="rprog" id="rprog" aria-hidden="true"><i></i></div>
   </div>
-
-  <div class="manif" id="manif"><p class="mono">(02) Principle</p><h3>Get the values right and colour can be almost anything. Squint, simplify, then paint what you see, not what you know.</h3></div>
+</div></div>
+  
+<div class="manif" id="manif"><p class="mono">(02) Principle</p><h3>Get the values right and colour can be almost anything. Squint, simplify, then paint what you see, not what you know.</h3></div>
 
   <div class="rebus"><p class="mono">(03) Method</p>
     <p class="rb">Squint <img src="https://images.unsplash.com/photo-1605007622549-018572089f27?auto=format&fit=crop&w=220&q=70" alt="" onerror="this.remove()"> at the light, block in <img src="https://images.unsplash.com/photo-1526389157-6a5cc2bb4afa?auto=format&fit=crop&w=220&q=70" alt="" onerror="this.remove()"> big shapes, mix <img src="https://images.unsplash.com/photo-1613574714687-c33b9e90200d?auto=format&fit=crop&w=220&q=70" alt="" onerror="this.remove()"> with intent, then check it <img src="https://images.unsplash.com/photo-1752649935415-40b1f0a7abd1?auto=format&fit=crop&w=220&q=70" alt="" onerror="this.remove()"> live.</p></div>
@@ -898,6 +976,17 @@ h2 em,h3 em,.ch em{font-style:italic;font-family:var(--serif)}
  <label class="lsnotes"><span class="mono">Your notes for this lesson</span><textarea id="lsNotes" placeholder="What went well? What would you try next time?"></textarea></label>
  <a class="lsvid" id="lsVid" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg><div><b>Watch a video on this lesson</b><span id="lsVidQ"></span></div></a>
 </div></div>
+<div class="bookov" id="bookov" hidden data-lenis-prevent role="dialog" aria-modal="true" aria-label="Book"><div class="bkbg"></div><button class="bkx" aria-label="Close book">Close</button>
+ <div class="bkstage"><div class="bk3d" id="bk3d"><div class="bkpage" id="bkpage"></div><div class="bkcover" id="bkcover"><div class="bkfront" id="bkfront"></div><div class="bkback" id="bkback"></div></div></div></div>
+ <article class="bkdetail" id="bkdetail"></article></div>
+<button class="menubtn" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+<div class="drawer" id="drawer" hidden><div class="dbg"></div><nav class="dpanel" aria-label="Menu" data-lenis-prevent>
+ <div class="dtop"><span class="mono">(Index) Value &amp; colour</span><button class="dclose mono">Close</button></div>
+ <ol class="dlist" id="dlist"></ol>
+ <div class="dfoot"><button class="srchbtn dsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Search tools, lessons and theory</button>
+  <div class="dperson"><button class="avbtn indraw" aria-label="Switch person"></button><span><b id="dwho"></b><em>Tap the circle to switch person</em></span></div>
+  <button class="dbw" id="dbw">Black and white screen</button></div>
+</nav></div>
 <div class="sheetov" id="acct" hidden role="dialog" aria-modal="true" aria-label="Sign in" data-lenis-prevent><div class="sheetcard"><button class="shx" id="acX" aria-label="Close">×</button><div id="acctBody"></div></div></div>
 <div class="sheetov" id="search" hidden role="dialog" aria-modal="true" aria-label="Search" data-lenis-prevent><div class="sheetcard"><div class="sbar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="sQ" type="search" placeholder="Search tools, lessons and theory" autocomplete="off" enterkeyhint="go" aria-label="Search"><button id="sX">Cancel</button></div><div id="sRes"></div></div></div>
 <div class="sheet-bg" id="sheet" hidden>
@@ -1827,6 +1916,95 @@ try{closeBook()}catch(e){}
  /* soft blur on the headline as you scroll away, like Halvo */
  let hq=0;addEventListener('scroll',()=>{if(hq)return;hq=requestAnimationFrame(()=>{hq=0;const h=$('.hero');if(!h||reduce)return;const k=Math.min(1,scrollY/(innerHeight*0.6));h.style.filter=k>0.02?`blur(${(k*10).toFixed(1)}px)`:'';h.style.opacity=(1-k*0.7).toFixed(3)})},{passive:true});
 }
+
+/* ---------- scroll-driven home carousel: calm, one card at a time, titles roll up as you scroll ---------- */
+{const stage=()=>$('#stage');
+ const total=()=>{const s=stage();return s?Math.max(1,s.offsetHeight-innerHeight):1};
+ const stageTop=()=>{const s=stage();return s?s.getBoundingClientRect().top+scrollY:0};
+ function buildRoll(){const r=$('#rroll');if(!r)return;r.innerHTML=CARDS.map(([k,t],i)=>`<span class="rt" data-i="${i}">${esc(t)}</span>`).join('')}
+ buildRoll();
+ window.scrollToCard=function(i){i=Math.max(0,Math.min(N()-1,i));const y=stageTop()+total()*i/(N()-1);if(typeof lenis!=='undefined'&&lenis&&lenis.scrollTo)lenis.scrollTo(y,{duration:0.9});else scrollTo({top:y,behavior:reduce?'auto':'smooth'})};
+ goCard=function(i){scrollToCard(i)};
+ ribGeom=function(){const el=$('#ribbon');if(!el||!el.clientWidth)return;rib.W=el.clientWidth;rib.H=el.clientHeight;const narrow=rib.W<700;
+   rib.bw=Math.round(narrow?Math.min(rib.W*0.64,rib.H*0.5):Math.min(rib.W*0.25,rib.H*0.56));el.style.setProperty('--bw',rib.bw+'px');placeCards()};
+ placeCards=function(){if(!rib.cards||!rib.W)return;const W=rib.W,H=rib.H,bw=rib.bw,bh=bw*4/3,narrow=W<700,step=narrow?W*0.74:Math.max(bw*1.25,W*0.3);
+   rib.cards.forEach((c,i)=>{const d=i-rib.pos,ad=Math.abs(d);
+     if(ad>1.9){if(c.style.visibility!=='hidden')c.style.visibility='hidden';return}if(c.style.visibility)c.style.visibility='';
+     const x=W/2+d*step,y=H*0.46+ad*ad*H*0.025,z=-ad*240,ry=reduce?0:-d*26,rz=reduce?0:d*2.5;
+     c.style.transform=`translate3d(${(x-bw/2).toFixed(1)}px,${(y-bh/2).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+     c.style.opacity=Math.max(0,1-ad*0.62).toFixed(3);c.style.zIndex=String(100-Math.round(ad*10));c.classList.toggle('act',ad<0.5);c.classList.remove('behind')});
+   const lh=$('#rroll')?.firstElementChild?.offsetHeight||60;$$('#rroll .rt').forEach((e,i)=>{const d=i-rib.pos;e.style.transform=`translateY(${((d)*lh).toFixed(1)}px)`;e.style.opacity=Math.max(0,1-Math.abs(d)*1.4).toFixed(3)});
+   const pb=$('#rprog i');if(pb)pb.style.transform=`scaleX(${((rib.pos+1)/N()).toFixed(4)})`};
+ let snapT=0,lastY=-1;
+ ribFrame=function(t){if(!rib.run)return;requestAnimationFrame(ribFrame);const dt=Math.min(48,t-(rib.last||t));rib.last=t;
+   const s=stage();if(!s||!s.offsetParent)return;const r=s.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/total()));rib.target=p*(N()-1);
+   const k=reduce?1:1-Math.exp(-(dt||16)/70);rib.pos+=(rib.target-rib.pos)*k;if(Math.abs(rib.target-rib.pos)<0.0005)rib.pos=rib.target;
+   placeCards();updCaption();
+   if(scrollY!==lastY){lastY=scrollY;clearTimeout(snapT);if(r.top<0&&r.bottom>innerHeight)snapT=setTimeout(()=>{const f=rib.target-Math.round(rib.target);if(Math.abs(f)>0.03&&Math.abs(f)<0.5)scrollToCard(Math.round(rib.target))},180)}};
+ $('#rprev').addEventListener('click',()=>scrollToCard(act()-1));$('#rnext').addEventListener('click',()=>scrollToCard(act()+1));
+ $('#ribbon').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.stopImmediatePropagation();scrollToCard(act()+(e.key==='ArrowRight'?1:-1))}},true);
+}
+/* taps still open cards; drags don't fight the page scroll */
+$('#ribbon').addEventListener('pointerdown',e=>{rib.y0=e.clientY},true);
+addEventListener('pointermove',e=>{if(!rib.drag)return;e.stopImmediatePropagation();rib.moved=Math.max(rib.moved||0,Math.hypot(e.clientX-rib.x0,e.clientY-(rib.y0??e.clientY)))},{capture:true});
+
+/* ---------- books that fold open (3D), then the page fades into the detail ---------- */
+const BK={id:null,from:null,busy:false,anims:[]};
+const ease='cubic-bezier(.2,.8,.2,1)',hinge='cubic-bezier(.65,.02,.25,1)';
+function openBook(id,from){const t=TOPICS.find(x=>x.id===id);if(!t||BK.busy)return;BK.id=id;BK.from=from||null;
+  const i=TOPICS.indexOf(t),h=hsh(t.id),[c,tc]=BOOKC[(h+i*5)%BOOKC.length];renderTheory();
+  const thb=$('#th-'+id+' .thb');
+  $('#bkfront').style.cssText=`--c:${c};--t:${tc}`;$('#bkfront').innerHTML=`<span class="mono">${t.g==='art'?'Art theory':'Colour theory'}</span><b>${esc(t.n)}</b><i></i><span class="mono">Value &amp; Colour Studio</span>`;
+  $('#bkback').style.cssText=`--c:${c}`;$('#bkback').innerHTML=`<span class="mono">Ex libris</span><p>${esc(me().n&&me().n!=='Me'?me().n:'This studio')}</p>`;
+  $('#bkpage').innerHTML=`<p class="mono">Summary</p><h3>${esc(t.s)}</h3><p>${esc(firstSent(t.body))}</p><dl><dt>Key ideas</dt><dd>${t.keys.length}</dd><dt>Videos</dt><dd>${t.vids.length}</dd><dt>Try</dt><dd>${esc(t.try.split('.')[0])}</dd></dl><span class="mono bkhint">Scroll for the full lesson ↓</span>`;
+  $('#bkdetail').innerHTML=`<p class="mono">(${t.g==='art'?'Art':'Colour'} theory) Full lesson</p><h2>${esc(t.n)}</h2>${thb?thb.innerHTML:''}`;
+  const ov=$('#bookov');ov.hidden=false;ov.scrollTop=0;document.documentElement.classList.add('lsopen');if(typeof lenis!=='undefined'&&lenis)lenis.stop();
+  const bk=$('#bk3d'),cov=$('#bkcover'),wide=innerWidth>=760;BK.anims.forEach(a=>a.cancel());BK.anims=[];
+  if(reduce){cov.style.transform='rotateY(-168deg)';bk.style.transform=wide?'translateX(50%)':'';$('#bkdetail').style.opacity=1;return}
+  BK.busy=true;const end=bk.getBoundingClientRect();let fromT='translateY(30px) scale(.85)';
+  if(from){const r=from.getBoundingClientRect();fromT=`translate(${(r.left+r.width/2-(end.left+end.width/2)).toFixed(0)}px,${(r.top+r.height/2-(end.top+end.height/2)).toFixed(0)}px) scale(${(r.width/end.width).toFixed(3)},${(r.height/end.height).toFixed(3)})`;from.style.visibility='hidden'}
+  const tx=wide?'translateX(50%)':'translateX(0)';
+  BK.anims.push($('.bkbg').animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out',fill:'both'}),
+    bk.animate([{transform:fromT+' rotateY(-80deg)'},{transform:'translateX(0) rotateY(-14deg)',offset:.55},{transform:'translateX(0) rotateY(0deg)'}],{duration:620,easing:ease,fill:'both'}),
+    cov.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-168deg)'}],{duration:1050,delay:560,easing:hinge,fill:'both'}),
+    bk.animate([{transform:'translateX(0) rotateY(0deg)'},{transform:tx+' rotateY(0deg)'}],{duration:1050,delay:560,easing:hinge,fill:'forwards',composite:'replace'}),
+    $('#bkpage').animate([{filter:'brightness(.55)'},{filter:'brightness(1)'}],{duration:900,delay:620,easing:'ease-out',fill:'both'}),
+    $('#bkdetail').animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:700,delay:1350,easing:ease,fill:'both'}),
+    $('.bkx').animate([{opacity:0},{opacity:1}],{duration:300,delay:900,fill:'both'}));
+  setTimeout(()=>{BK.busy=false},1500)}
+function forceCloseBook(){const ov=$('#bookov');if(ov.hidden)return;ov.hidden=true;BK.anims.forEach(a=>a.cancel());BK.anims=[];$('#bkcover').style.transform='';$('#bk3d').style.transform='';if(BK.from)BK.from.style.visibility='';document.documentElement.classList.remove('lsopen');if(typeof lenis!=='undefined'&&lenis)lenis.start();BK.busy=false}
+{const _ss=showSec;showSec=function(...a){forceCloseBook();return _ss(...a)}}
+function closeBook3d(){const ov=$('#bookov');if(ov.hidden||BK.busy)return;const done=()=>{ov.hidden=true;BK.anims.forEach(a=>a.cancel());BK.anims=[];$('#bkcover').style.transform='';$('#bk3d').style.transform='';if(BK.from)BK.from.style.visibility='';document.documentElement.classList.remove('lsopen');if(typeof lenis!=='undefined'&&lenis)lenis.start();BK.busy=false};
+  if(reduce){done();return}BK.busy=true;ov.scrollTo({top:0,behavior:'smooth'});BK.anims.forEach(a=>{a.playbackRate=1.6;a.reverse()});setTimeout(done,1000)}
+$('#bookov').addEventListener('click',e=>{if(e.target.closest('.bkx')){closeBook3d();return}const g=e.target.closest('[data-gk]');if(g){const k=g.dataset.gk;BK.busy=false;$('#bookov').hidden=true;document.documentElement.classList.remove('lsopen');if(typeof lenis!=='undefined'&&lenis)lenis.start();if(BK.from)BK.from.style.visibility='';CHECKS[k][1]()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#bookov').hidden)closeBook3d()});
+selectBook=function(id){const sp=$(`#thshelf [data-book="${id}"]`);if(!sp){setThG('all');renderTheory()}openBook(id,$(`#thshelf [data-book="${id}"]`))};
+renderShelf=function(){const list=TOPICS.filter(t=>thG==='all'||t.g===thG);let w=$('#thshelf');
+  if(!w){w=document.createElement('div');w.id='thshelf';w.className='shelfwrap';$('#thlist').before(w)}
+  w.innerHTML=`<div class="shelfhd"><p class="mono">(Library) ${list.length} books · tap a spine to open it</p></div><div class="shelf" role="list">${list.map((t,i)=>spineHTML(t.id,t.n,String(i+1).padStart(2,'0'),i,'',`data-book="${t.id}" role="listitem"`)).join('')}<span class="bookend" aria-hidden="true"></span></div>`;
+  try{fadeEdges(w.querySelector('.shelf'))}catch(e){}};
+try{renderTheory()}catch(e){}
+
+/* ---------- side drawer menu ---------- */
+const DR=[['home','Home','Your photo, every tool'],['ref','Reference','Values, notan, shapes, chroma'],['paint','Paint <em>live</em>','Camera at the easel'],['palette','Palette <em>builder</em>','Lock a paint, mix the rest'],['lessons','Your <em>lessons</em>','Step-by-step course'],['theory','Theory <em>library</em>','The bookshelf'],['prompt','Daily <em>prompt</em>','Something small to draw'],['pins','Inspiration','Your Pinterest board']];
+$('#dlist').innerHTML=DR.map(([k,t,s],i)=>`<li><button data-dgo="${k}"><span class="mono">${String(i+1).padStart(2,'0')}</span><b>${t}</b><em class="dsub">${s}</em></button></li>`).join('');
+function curKey(){const s=[...$$('.sec')].find(x=>!x.hidden);if(!s)return'home';const id=s.id.slice(2);if(id==='theory')return s.dataset.mode||'theory';if(id==='learn')return learnTab||'prompt';return id}
+const DA=[];
+function openDrawer(){const d=$('#drawer');d.hidden=false;$('#menubtn').setAttribute('aria-expanded','true');$('#menubtn').classList.add('on');const k=curKey();$$('#dlist button').forEach(b=>b.classList.toggle('cur',b.dataset.dgo===k));
+  document.documentElement.classList.add('lsopen');if(typeof lenis!=='undefined'&&lenis)lenis.stop();DA.forEach(a=>a.cancel());DA.length=0;
+  if(!reduce){DA.push($('.dbg').animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-out',fill:'both'}),$('.dpanel').animate([{transform:'translateX(104%)'},{transform:'none'}],{duration:560,easing:'cubic-bezier(.2,.9,.2,1)',fill:'both'}));
+    $$('#dlist li,.dfoot>*').forEach((li,i)=>DA.push(li.animate([{opacity:0,transform:'translateX(40px)'},{opacity:1,transform:'none'}],{duration:520,delay:120+i*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'})))}
+  setTimeout(()=>$('.dclose').focus(),60)}
+function closeDrawer(after){const d=$('#drawer');if(d.hidden){after&&after();return}$('#menubtn').setAttribute('aria-expanded','false');$('#menubtn').classList.remove('on');
+  const fin=()=>{d.hidden=true;DA.forEach(a=>a.cancel());DA.length=0;document.documentElement.classList.remove('lsopen');if(typeof lenis!=='undefined'&&lenis)lenis.start();after&&after()};
+  if(reduce){fin();return}const a=$('.dpanel').animate([{transform:'none'},{transform:'translateX(104%)'}],{duration:380,easing:'cubic-bezier(.5,0,.75,0)',fill:'both'});$('.dbg').animate([{opacity:1},{opacity:0}],{duration:380,fill:'both'});a.onfinish=fin}
+$('#menubtn').addEventListener('click',()=>$('#drawer').hidden?openDrawer():closeDrawer());
+$('#drawer').addEventListener('click',e=>{if(e.target.classList.contains('dbg')||e.target.closest('.dclose')){closeDrawer();return}
+  const b=e.target.closest('[data-dgo]');if(b){const k=b.dataset.dgo;closeDrawer(()=>{if(['lessons','theory','prompt','pins'].includes(k))openLearn(k);else showSec(k);goTop()});return}
+  if(e.target.closest('.srchbtn')||e.target.closest('.avbtn')){closeDrawer()}
+  if(e.target.closest('#dbw')){setBW(!document.documentElement.classList.contains('bw'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drawer').hidden)closeDrawer()});
+try{$('#dwho').textContent=me().n}catch(e){}
 
 let course=null;try{course=JSON.parse(store.get('vcs-course'))}catch(e){}if(!course||!MED[course.med])course=null;
 const saveCourse=()=>store.set('vcs-course',JSON.stringify(course));
