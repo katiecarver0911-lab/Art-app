@@ -768,6 +768,13 @@ main{padding-bottom:40px!important}
 .bookov::after{content:'';position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 70px);background:linear-gradient(light-dark(rgba(238,237,234,.96),rgba(18,18,18,.96)) 55%,transparent);z-index:2;pointer-events:none}
 .shell{grid-template-columns:minmax(0,1fr)!important}
 @media(min-width:701px){.stick .rcap{grid-template-columns:minmax(0,1fr) auto}.stick #rnum{grid-row:1;grid-column:1}.stick .rroll{grid-row:2;grid-column:1/-1}.stick .rmask{grid-row:3;grid-column:1}.stick .rcap-r{grid-row:3;grid-column:2;align-self:end}.stick .rcred{grid-row:4;grid-column:1}.stick .rprog{grid-row:5}}
+/* swipe carousel */
+.stage{height:auto!important}
+.stick{position:relative!important;height:auto!important;overflow:visible!important}
+.strip.stream.calm{flex:none;height:clamp(360px,58svh,620px)!important;touch-action:pan-y;cursor:grab;overflow:hidden}
+.strip.calm:active{cursor:grabbing}
+.strip.calm .sc{transform-origin:50% 50%;transition:opacity .3s,box-shadow .4s,filter .4s}
+.strip.calm .sc.side{filter:saturate(.85)}
 </style>
 </head>
 <body>
@@ -1917,36 +1924,31 @@ try{closeBook()}catch(e){}
  let hq=0;addEventListener('scroll',()=>{if(hq)return;hq=requestAnimationFrame(()=>{hq=0;const h=$('.hero');if(!h||reduce)return;const k=Math.min(1,scrollY/(innerHeight*0.6));h.style.filter=k>0.02?`blur(${(k*10).toFixed(1)}px)`:'';h.style.opacity=(1-k*0.7).toFixed(3)})},{passive:true});
 }
 
-/* ---------- scroll-driven home carousel: calm, one card at a time, titles roll up as you scroll ---------- */
-{const stage=()=>$('#stage');
- const total=()=>{const s=stage();return s?Math.max(1,s.offsetHeight-innerHeight):1};
- const stageTop=()=>{const s=stage();return s?s.getBoundingClientRect().top+scrollY:0};
- function buildRoll(){const r=$('#rroll');if(!r)return;r.innerHTML=CARDS.map(([k,t],i)=>`<span class="rt" data-i="${i}">${esc(t)}</span>`).join('')}
+/* ---------- swipe carousel: big selected card, smaller previews either side ---------- */
+{function buildRoll(){const r=$('#rroll');if(!r)return;r.innerHTML=CARDS.map(([k,t],i)=>`<span class="rt" data-i="${i}">${esc(t)}</span>`).join('')}
  buildRoll();
- window.scrollToCard=function(i){i=Math.max(0,Math.min(N()-1,i));const y=stageTop()+total()*i/(N()-1);if(typeof lenis!=='undefined'&&lenis&&lenis.scrollTo)lenis.scrollTo(y,{duration:0.9});else scrollTo({top:y,behavior:reduce?'auto':'smooth'})};
- goCard=function(i){scrollToCard(i)};
+ const clampI=i=>Math.max(0,Math.min(N()-1,i));
+ goCard=function(i){rib.target=clampI(Math.round(i));rib.idle=0};
+ window.scrollToCard=goCard;
+ const S=0.5,Fi=a=>a<=1?S*a+(1-S)*(a-a*a/2):S*a+(1-S)/2;  /* integral of card scale, so cards never overlap */
  ribGeom=function(){const el=$('#ribbon');if(!el||!el.clientWidth)return;rib.W=el.clientWidth;rib.H=el.clientHeight;const narrow=rib.W<700;
-   rib.bw=Math.round(narrow?Math.min(rib.W*0.64,rib.H*0.5):Math.min(rib.W*0.25,rib.H*0.56));el.style.setProperty('--bw',rib.bw+'px');placeCards()};
- placeCards=function(){if(!rib.cards||!rib.W)return;const W=rib.W,H=rib.H,bw=rib.bw,bh=bw*4/3,narrow=W<700,step=narrow?W*0.74:Math.max(bw*1.25,W*0.3);
-   rib.cards.forEach((c,i)=>{const d=i-rib.pos,ad=Math.abs(d);
-     if(ad>1.9){if(c.style.visibility!=='hidden')c.style.visibility='hidden';return}if(c.style.visibility)c.style.visibility='';
-     const x=W/2+d*step,y=H*0.46+ad*ad*H*0.025,z=-ad*240,ry=reduce?0:-d*26,rz=reduce?0:d*2.5;
-     c.style.transform=`translate3d(${(x-bw/2).toFixed(1)}px,${(y-bh/2).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
-     c.style.opacity=Math.max(0,1-ad*0.62).toFixed(3);c.style.zIndex=String(100-Math.round(ad*10));c.classList.toggle('act',ad<0.5);c.classList.remove('behind')});
-   const lh=$('#rroll')?.firstElementChild?.offsetHeight||60;$$('#rroll .rt').forEach((e,i)=>{const d=i-rib.pos;e.style.transform=`translateY(${((d)*lh).toFixed(1)}px)`;e.style.opacity=Math.max(0,1-Math.abs(d)*1.4).toFixed(3)});
+   rib.bw=Math.round(Math.min(narrow?rib.W*0.6:rib.W*0.3,(rib.H-24)*0.75));rib.gap=narrow?12:20;rib.sw=Math.round(rib.bw*Fi(1));el.style.setProperty('--bw',rib.bw+'px');placeCards()};
+ placeCards=function(){if(!rib.cards||!rib.W)return;const W=rib.W,H=rib.H,bw=rib.bw,bh=bw*4/3,narrow=W<700,cx=W*(narrow?0.40:0.34),base=H-10;
+   rib.cards.forEach((c,i)=>{const d=i-rib.pos,ad=Math.abs(d),s=S+(1-S)*Math.max(0,1-ad),x=cx+Math.sign(d)*(bw*Fi(ad)+rib.gap*ad);
+     if(x+bw*s/2<-40||x-bw*s/2>W+40||ad>4.5){if(c.style.visibility!=='hidden')c.style.visibility='hidden';return}if(c.style.visibility)c.style.visibility='';
+     const y=base-bh*s/2,tilt=reduce?0:Math.max(-6,Math.min(6,rib.vel*-90))*Math.max(0,1-ad);
+     c.style.transform=`translate3d(${(x-bw/2).toFixed(1)}px,${(y-bh/2).toFixed(1)}px,0) scale(${s.toFixed(4)}) rotateY(${tilt.toFixed(2)}deg)`;
+     c.style.opacity=(d<0?Math.max(0,1-(ad-1)*0.6):Math.max(0,1-Math.max(0,ad-2.2)*0.8)).toFixed(3);c.style.zIndex=String(100-Math.round(ad*10));c.classList.toggle('act',ad<0.5);c.classList.toggle('side',ad>=0.5)});
+   const lh=$('#rroll')?.firstElementChild?.offsetHeight||60;$$('#rroll .rt').forEach((e,i)=>{const d=i-rib.pos;e.style.transform=`translateY(${(d*lh).toFixed(1)}px)`;e.style.opacity=Math.max(0,1-Math.abs(d)*1.4).toFixed(3)});
    const pb=$('#rprog i');if(pb)pb.style.transform=`scaleX(${((rib.pos+1)/N()).toFixed(4)})`};
- let snapT=0,lastY=-1;
- ribFrame=function(t){if(!rib.run)return;requestAnimationFrame(ribFrame);const dt=Math.min(48,t-(rib.last||t));rib.last=t;
-   const s=stage();if(!s||!s.offsetParent)return;const r=s.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/total()));rib.target=p*(N()-1);
-   const k=reduce?1:1-Math.exp(-(dt||16)/70);rib.pos+=(rib.target-rib.pos)*k;if(Math.abs(rib.target-rib.pos)<0.0005)rib.pos=rib.target;
-   placeCards();updCaption();
-   if(scrollY!==lastY){lastY=scrollY;clearTimeout(snapT);if(r.top<0&&r.bottom>innerHeight)snapT=setTimeout(()=>{const f=rib.target-Math.round(rib.target);if(Math.abs(f)>0.03&&Math.abs(f)<0.5)scrollToCard(Math.round(rib.target))},180)}};
- $('#rprev').addEventListener('click',()=>scrollToCard(act()-1));$('#rnext').addEventListener('click',()=>scrollToCard(act()+1));
- $('#ribbon').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.stopImmediatePropagation();scrollToCard(act()+(e.key==='ArrowRight'?1:-1))}},true);
+ ribFrame=function(t){if(!rib.run)return;requestAnimationFrame(ribFrame);const dt=Math.min(48,t-(rib.last||t));rib.last=t;if(!dt)return;
+   if(!rib.drag){rib.target=clampI(rib.target);const k=reduce?1:1-Math.exp(-dt/150),dp=(rib.target-rib.pos)*k;rib.pos+=dp;rib.vel=rib.vel*0.8+(dp/dt)*0.2;if(Math.abs(rib.target-rib.pos)<0.0005){rib.pos=rib.target;rib.vel=0}}
+   else{/* gentle rubber band past the ends */if(rib.pos<0)rib.pos*=0.6;if(rib.pos>N()-1)rib.pos=N()-1+(rib.pos-N()+1)*0.6}
+   placeCards();updCaption()};
+ $('#rprev').addEventListener('click',()=>goCard(act()-1));$('#rnext').addEventListener('click',()=>goCard(act()+1));
+ $('#ribbon').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.stopImmediatePropagation();e.preventDefault();goCard(act()+(e.key==='ArrowRight'?1:-1))}},true);
+ addEventListener('pointerup',()=>{setTimeout(()=>{rib.target=clampI(rib.target)},0)});
 }
-/* taps still open cards; drags don't fight the page scroll */
-$('#ribbon').addEventListener('pointerdown',e=>{rib.y0=e.clientY},true);
-addEventListener('pointermove',e=>{if(!rib.drag)return;e.stopImmediatePropagation();rib.moved=Math.max(rib.moved||0,Math.hypot(e.clientX-rib.x0,e.clientY-(rib.y0??e.clientY)))},{capture:true});
 
 /* ---------- books that fold open (3D), then the page fades into the detail ---------- */
 const BK={id:null,from:null,busy:false,anims:[]};
@@ -1961,21 +1963,25 @@ function openBook(id,from){const t=TOPICS.find(x=>x.id===id);if(!t||BK.busy)retu
   const ov=$('#bookov');ov.hidden=false;ov.scrollTop=0;document.documentElement.classList.add('lsopen');if(typeof lenis!=='undefined'&&lenis)lenis.stop();
   const bk=$('#bk3d'),cov=$('#bkcover'),wide=innerWidth>=760;BK.anims.forEach(a=>a.cancel());BK.anims=[];
   if(reduce){cov.style.transform='rotateY(-168deg)';bk.style.transform=wide?'translateX(50%)':'';$('#bkdetail').style.opacity=1;return}
-  BK.busy=true;const end=bk.getBoundingClientRect();let fromT='translateY(30px) scale(.85)';
-  if(from){const r=from.getBoundingClientRect();fromT=`translate(${(r.left+r.width/2-(end.left+end.width/2)).toFixed(0)}px,${(r.top+r.height/2-(end.top+end.height/2)).toFixed(0)}px) scale(${(r.width/end.width).toFixed(3)},${(r.height/end.height).toFixed(3)})`;from.style.visibility='hidden'}
-  const tx=wide?'translateX(50%)':'translateX(0)';
-  BK.anims.push($('.bkbg').animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out',fill:'both'}),
-    bk.animate([{transform:fromT+' rotateY(-80deg)'},{transform:'translateX(0) rotateY(-14deg)',offset:.55},{transform:'translateX(0) rotateY(0deg)'}],{duration:620,easing:ease,fill:'both'}),
-    cov.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-168deg)'}],{duration:1050,delay:560,easing:hinge,fill:'both'}),
-    bk.animate([{transform:'translateX(0) rotateY(0deg)'},{transform:tx+' rotateY(0deg)'}],{duration:1050,delay:560,easing:hinge,fill:'forwards',composite:'replace'}),
-    $('#bkpage').animate([{filter:'brightness(.55)'},{filter:'brightness(1)'}],{duration:900,delay:620,easing:'ease-out',fill:'both'}),
-    $('#bkdetail').animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:700,delay:1350,easing:ease,fill:'both'}),
-    $('.bkx').animate([{opacity:0},{opacity:1}],{duration:300,delay:900,fill:'both'}));
-  setTimeout(()=>{BK.busy=false},1500)}
+  BK.busy=true;const end=bk.getBoundingClientRect();let fromT='translateY(40px) scale(.9)';
+  if(from){const r=from.getBoundingClientRect(),up=Math.min(r.height*0.7,120);fromT=`translate(${(r.left+r.width/2-(end.left+end.width/2)).toFixed(0)}px,${(r.top-up+r.height/2-(end.top+end.height/2)).toFixed(0)}px) scale(${(r.width/end.width).toFixed(3)},${(r.height/end.height).toFixed(3)})`;
+    /* 1. the spine slides up out of the shelf and fades */
+    BK.anims.push(from.animate([{transform:'none',opacity:1},{transform:`translateY(-${up}px)`,opacity:1,offset:.6},{transform:`translateY(-${up}px)`,opacity:0}],{duration:420,easing:'cubic-bezier(.3,.7,.2,1)',fill:'both'}))}
+  const tx=wide?'translateX(50%)':'translateX(0)',D=330;
+  BK.anims.push($('.bkbg').animate([{opacity:0},{opacity:1}],{duration:520,delay:120,easing:'ease-out',fill:'both'}),
+    /* 2. the book glides from the shelf to the middle, fading in */
+    bk.animate([{transform:fromT,opacity:0},{opacity:1,offset:.3},{transform:'translateX(0)',opacity:1}],{duration:640,delay:D-60,easing:ease,fill:'both'}),
+    /* 3. the cover folds open on its spine */
+    cov.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-168deg)'}],{duration:1050,delay:D+560,easing:hinge,fill:'both'}),
+    bk.animate([{transform:'translateX(0)'},{transform:tx}],{duration:1050,delay:D+560,easing:hinge,fill:'forwards'}),
+    $('#bkpage').animate([{filter:'brightness(.55)'},{filter:'brightness(1)'}],{duration:900,delay:D+620,easing:'ease-out',fill:'both'}),
+    $('#bkdetail').animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:700,delay:D+1350,easing:ease,fill:'both'}),
+    $('.bkx').animate([{opacity:0},{opacity:1}],{duration:300,delay:D+900,fill:'both'}));
+  setTimeout(()=>{BK.busy=false},1900)}
 function forceCloseBook(){const ov=$('#bookov');if(ov.hidden)return;ov.hidden=true;BK.anims.forEach(a=>a.cancel());BK.anims=[];$('#bkcover').style.transform='';$('#bk3d').style.transform='';if(BK.from)BK.from.style.visibility='';document.documentElement.classList.remove('lsopen');if(typeof lenis!=='undefined'&&lenis)lenis.start();BK.busy=false}
 {const _ss=showSec;showSec=function(...a){forceCloseBook();return _ss(...a)}}
 function closeBook3d(){const ov=$('#bookov');if(ov.hidden||BK.busy)return;const done=()=>{ov.hidden=true;BK.anims.forEach(a=>a.cancel());BK.anims=[];$('#bkcover').style.transform='';$('#bk3d').style.transform='';if(BK.from)BK.from.style.visibility='';document.documentElement.classList.remove('lsopen');if(typeof lenis!=='undefined'&&lenis)lenis.start();BK.busy=false};
-  if(reduce){done();return}BK.busy=true;ov.scrollTo({top:0,behavior:'smooth'});BK.anims.forEach(a=>{a.playbackRate=1.6;a.reverse()});setTimeout(done,1000)}
+  if(reduce){done();return}BK.busy=true;ov.scrollTo({top:0,behavior:'smooth'});BK.anims.forEach(a=>{a.playbackRate=1.5;a.reverse()});setTimeout(done,1650)}
 $('#bookov').addEventListener('click',e=>{if(e.target.closest('.bkx')){closeBook3d();return}const g=e.target.closest('[data-gk]');if(g){const k=g.dataset.gk;BK.busy=false;$('#bookov').hidden=true;document.documentElement.classList.remove('lsopen');if(typeof lenis!=='undefined'&&lenis)lenis.start();if(BK.from)BK.from.style.visibility='';CHECKS[k][1]()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#bookov').hidden)closeBook3d()});
 selectBook=function(id){const sp=$(`#thshelf [data-book="${id}"]`);if(!sp){setThG('all');renderTheory()}openBook(id,$(`#thshelf [data-book="${id}"]`))};
