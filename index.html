@@ -604,6 +604,65 @@ html body{--line:light-dark(rgba(46,44,41,.13),rgba(236,232,226,.12))}
 .rcp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:4px}.rp{display:inline-flex;align-items:center;gap:4px;font:600 12px 'IBM Plex Mono',monospace}.rp i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}.rpp{opacity:.45;font-size:12px;margin:0 2px}
 .pbmix{margin-top:16px}.pbmix .mono{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:0 0 8px}
 .lad{display:flex;border-radius:10px;overflow:hidden;margin-bottom:6px;border:1px solid var(--line)}.lad span{flex:1;height:34px;display:grid;place-items:center;font:600 11px 'IBM Plex Mono',monospace}
+
+/* ===== Halvo-style theme: soft grey studio, serif display, cobalt accent ===== */
+:root{--paper:light-dark(#e7e6e3,#121212);--sheet:light-dark(#f2f1ee,#1b1b1b);--card2:light-dark(#dddcd8,#262626);--ink:light-dark(#171717,#ecebe8);--ink2:var(--ink);--mute:light-dark(#6b6a67,#9d9b97);--gr:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.04));--acc:light-dark(#2338c8,#5b72ff);--acc-ink:#fff;--acc-deep:light-dark(#2338c8,#8fa0ff);--serif:"Instrument Serif",Georgia,"Times New Roman",serif}
+html body{background:light-dark(linear-gradient(180deg,#eeedea 0%,#dcdbd7 60%,#d2d1cd 100%),#121212) fixed;background-color:var(--paper)}
+/* serif display type with italic accents */
+h2,.sh h2,#rtitle,.manif h3,.ch,.lsov h2,.sheetcard .ch{font-family:var(--serif)!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.025em!important}
+.sh h2{font-size:clamp(46px,9vw,104px)!important;line-height:.9!important}
+#rtitle{font-size:clamp(46px,12vw,112px)!important;line-height:.92!important}
+.manif h3{font-size:clamp(32px,6.6vw,78px)!important;line-height:1!important}
+h2 em,h3 em,.ch em{font-style:italic;font-family:var(--serif)}
+.ch{font-size:clamp(26px,6.4vw,36px)!important;line-height:1.05!important}
+.lsov h2{font-size:clamp(32px,8vw,48px)!important}
+/* framed panels like a browser window on a desk */
+.sh{background:light-dark(rgba(255,255,255,.38),rgba(255,255,255,.035));border:1px solid light-dark(rgba(255,255,255,.75),rgba(255,255,255,.07));box-shadow:light-dark(0 1px 0 rgba(255,255,255,.8) inset,0 0 0 transparent),light-dark(0 24px 60px -36px rgba(0,0,0,.4),0 0 0 transparent);border-radius:30px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.card,#course .card{background:light-dark(rgba(255,255,255,.45),#1b1b1b);border-color:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.07));box-shadow:light-dark(0 18px 44px -32px rgba(0,0,0,.35),none)}
+/* pill buttons; cobalt primary with ↗ */
+.btn{border-radius:999px!important}
+.btn.pri,.btn.dark,#course .btn.dark,.sheetcard .btn.dark,.lsnav .btn.dark{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+.rgo{background:var(--acc);color:#fff;font:500 15px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.rgo span{display:inline-block;transform:rotate(-45deg)}
+.chips button,.seg button{font-family:"Inter Tight",sans-serif;font-weight:500}
+.chips button.on{background:#171717;color:#fff;border-color:#171717}
+@media (prefers-color-scheme:dark){.chips button.on{background:#ecebe8;color:#121212;border-color:#ecebe8}}
+/* floating pill tab bar, dark active pill, hairline icons */
+.rail{background:light-dark(rgba(248,248,246,.72),rgba(30,30,30,.72))!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08));box-shadow:0 14px 40px -18px rgba(0,0,0,.35)}
+.rail button svg{stroke-width:1.4!important;width:20px;height:20px}
+.rail button{font:500 10.5px "Inter Tight",sans-serif!important;letter-spacing:.01em;text-transform:none!important;color:var(--mute)!important;border-radius:999px!important;transition:background .25s,color .25s}
+.rail button.on{background:light-dark(#171717,#ecebe8)!important;color:light-dark(#fff,#121212)!important}
+.rail button.on svg{color:inherit!important}
+@media(max-width:760px){.rail{left:10px!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important;border-radius:999px!important;padding:5px!important;justify-content:space-between!important;width:auto!important}
+ .rail button{min-width:0;flex:1;padding:7px 2px!important}}
+.bwfab{background:light-dark(rgba(248,248,246,.8),rgba(30,30,30,.8))!important;border:1px solid light-dark(rgba(255,255,255,.85),rgba(255,255,255,.1))!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bwfab svg{stroke-width:1.4!important}
+.avbtn{font-family:var(--serif)!important;font-weight:400!important;font-size:22px!important;font-style:italic}
+.mono,.sheetcard .mono,#course .mono{letter-spacing:.04em}
+/* ===== bookshelves ===== */
+.shelf{position:relative;display:flex;align-items:flex-end;gap:3px;overflow-x:auto;overflow-y:visible;padding:34px 14px 0;margin:0 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.shelf::-webkit-scrollbar{display:none}
+.shelfwrap{position:relative;margin:4px 0 22px}
+.shelfwrap::after{content:'';display:block;height:10px;margin:0 2px;border-radius:2px;background:light-dark(linear-gradient(#cfcdc8,#b9b7b2),linear-gradient(#2c2c2c,#1f1f1f));box-shadow:0 10px 18px -10px rgba(0,0,0,.45)}
+.shelfhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 2px}
+.shelfhd .mono{font-size:11px;text-transform:uppercase;opacity:.7;margin:0}
+.spine{all:unset;box-sizing:border-box;cursor:pointer;flex:none;scroll-snap-align:start;position:relative;width:var(--w,44px);height:var(--h,190px);background:var(--c);color:var(--t);border-radius:3px 3px 1px 1px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 0 8px;box-shadow:inset 3px 0 0 rgba(255,255,255,.14),inset -4px 0 0 rgba(0,0,0,.14),0 1px 0 rgba(0,0,0,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform-origin:bottom center}
+.spine b{writing-mode:vertical-rl;transform:rotate(180deg);font:400 var(--fs,18px)/1 var(--serif);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:calc(var(--h) - 46px)}
+.spine.sans b{font:700 calc(var(--fs,18px) - 3px)/1 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.spine small{font:500 9px/1 "IBM Plex Mono",monospace;opacity:.75;letter-spacing:.05em}
+.spine i{position:absolute;left:0;right:0;height:7px;background:var(--band,rgba(255,255,255,.35));top:var(--bt,26%)}
+.spine:hover,.spine:focus-visible{transform:translateY(-10px)}
+.spine.on{transform:translateY(-22px) rotate(-1.5deg);box-shadow:inset 3px 0 0 rgba(255,255,255,.14),inset -4px 0 0 rgba(0,0,0,.14),0 18px 24px -14px rgba(0,0,0,.5)}
+.spine:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.spine.done::before{content:'✓';position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font:600 11px/20px "Inter Tight",sans-serif;text-align:center}
+.spine.done{filter:saturate(.75) brightness(.97)}
+.spine.next{transform:translateY(-8px)}
+.bookend{flex:none;width:16px;height:120px;border-radius:2px 8px 2px 2px;background:light-dark(#b8b6b1,#333);margin-left:4px}
+#thtoc{display:none!important}
+.thc.pulled{animation:pull .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pull{from{opacity:.3;transform:translateY(-14px)}}
+#wm{font-family:var(--serif)!important;text-transform:none!important;font-size:24px!important;letter-spacing:-.01em!important;font-weight:400!important}
+.spine b{text-overflow:clip}
 </style>
 </head>
 <body>
@@ -1198,7 +1257,7 @@ function openCard(k){if(k==='prompt'||k==='learn'||k==='pins'){openLearn(k==='le
   else if(k==='diff'||k==='bw'){showSec('paint');setLMode(k)}
   else if(k==='chroma'){RS.view='chroma';syncChips('rview','chroma');showSec('ref')}else if(k==='palette')showSec('palette')}
 function homeReady(){if(homeReady.done)return;homeReady.done=true;$('#s-home').classList.add('ready');$$('#wm span').forEach(s=>s.style.transform='none');$('#wm').classList.remove('scatter');(rib.cards||[]).forEach((c,i)=>setTimeout(()=>c.classList.add('on'),reduce?0:120+i*70))}
-function buildWordmark(){const r=seedRng(9);$('#wm').innerHTML=[...'VALUE & COLOUR'].map(ch=>`<span style="transform:translate(${((r()-0.5)*60).toFixed(0)}px,${((r()-0.5)*30).toFixed(0)}px)">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('')}
+function buildWordmark(){const r=seedRng(9);$('#wm').innerHTML=[...'Value & colour'].map(ch=>`<span style="transform:translate(${((r()-0.5)*60).toFixed(0)}px,${((r()-0.5)*30).toFixed(0)}px)">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('')}
 function runPre(){const pre=$('#pre');if(!pre)return;if(reduce){pre.remove();homeReady();return}const cnt=$('#precnt');let t0=0,done=false;$('#preband').style.backgroundImage=`url(${scaled(REF.c,700).toDataURL('image/jpeg',0.8)})`;
   const finish=()=>{if(done)return;done=true;pre.classList.add('show');setTimeout(()=>{pre.classList.add('out');homeReady();setTimeout(()=>pre.remove(),950)},600)};
   const step=t=>{if(done)return;t0=t0||t;const k=Math.min(1,(t-t0)/1300),e2=1-Math.pow(1-k,3);cnt.textContent='('+String(Math.round(e2*100)).padStart(3,'0')+')';if(k<1)requestAnimationFrame(step);else finish()};requestAnimationFrame(step);pre.addEventListener('click',()=>{cnt.textContent='(100)';finish()})}
@@ -1681,6 +1740,24 @@ $$('.srchbtn').forEach(b=>b.addEventListener('click',openSearch));
 /* chroma view → chroma lesson */
 $('#chlearn').addEventListener('click',()=>openTopic('hvc'));
 
+/* ---------- bookshelves for the Learn section ---------- */
+const BOOKC=[['#2338c8','#fff'],['#e8563f','#fff'],['#f2c14e','#171717'],['#1d1d1d','#f2f1ee'],['#ece9e1','#171717'],['#8fb8de','#0c2238'],['#c94f7c','#fff'],['#3f7d5b','#fff'],['#f08c3a','#171717'],['#b9b1a3','#171717'],['#6c4fa3','#fff'],['#d7e4c4','#1f2a14'],['#a3302a','#f6e7d8'],['#f4f2ec','#2338c8']];
+const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+function spineHTML(id,title,sub,i,extra='',attr=''){const h=hsh(id),[c,t]=BOOKC[(h+i*5)%BOOKC.length],sans=(h>>5)%3===0,L=title.length;let fs=L>30?14:L>22?16:L>14?18:20;const per=sans?0.66:0.47;let H=Math.max(150+h%50,Math.ceil(L*fs*per+52));if(H>270){fs=Math.max(12,Math.floor((270-52)/(L*per)));H=Math.max(150+h%50,Math.ceil(L*fs*per+52))}const W=Math.max(38,Math.min(58,fs*1.9+(h>>3)%12));
+  return`<button class="spine${sans?' sans':''}${extra}" ${attr} style="--c:${c};--t:${t};--h:${H}px;--w:${W}px;--fs:${fs}px;--bt:${18+(h>>7)%40}%" aria-label="${esc(title)}"><small>${esc(sub)}</small><b>${esc(title)}</b>${(h>>9)%2?'<i></i>':''}<small>VCS</small></button>`}
+function renderShelf(){const list=TOPICS.filter(t=>thG==='all'||t.g===thG);let w=$('#thshelf');
+  if(!w){w=document.createElement('div');w.id='thshelf';w.className='shelfwrap';$('#thlist').before(w)}
+  w.innerHTML=`<div class="shelfhd"><p class="mono">(Library) ${list.length} books · tap a spine to open it</p></div><div class="shelf" role="list">${list.map((t,i)=>spineHTML(t.id,t.n,String(i+1).padStart(2,'0'),i,'',`data-book="${t.id}" role="listitem"`)).join('')}<span class="bookend" aria-hidden="true"></span></div>`;
+  try{fadeEdges(w.querySelector('.shelf'))}catch(e){}}
+{const _rt=renderTheory;renderTheory=function(){_rt();renderShelf()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;const id=b.dataset.book,d=$('#th-'+id);if(!d)return;
+  $$('#thshelf .spine').forEach(s=>s.classList.toggle('on',s===b));$$('#thlist details').forEach(x=>{if(x!==d)x.open=false});d.open=true;d.classList.remove('pulled');void d.offsetWidth;d.classList.add('pulled');setTimeout(()=>goTo(d),220)});
+function courseShelf(ls,done,next){return`<div class="shelfwrap"><div class="shelf" role="list">${ls.map((l,i)=>spineHTML(l.id+course.med,l.t,String(i+1).padStart(2,'0'),i+(l.k==='theory'?0:3),(done[l.id]?' done':'')+(next&&next.id===l.id?' next':''),`data-open="${l.id}" role="listitem"`)).join('')}<span class="bookend" aria-hidden="true"></span></div></div>`}
+/* italic accent on the second word of section titles, Halvo style */
+$$('.sh h2').forEach(h=>{const w=h.textContent.trim().split(' ');if(w.length>1&&!h.querySelector('em'))h.innerHTML=esc(w[0])+' <em>'+esc(w.slice(1).join(' '))+'</em>'});
+{const m=$('#manif h3');if(m&&!m.querySelector('em'))m.innerHTML=m.innerHTML.replace('values','<em>values</em>').replace('what you see','<em>what you see</em>')}
+try{renderShelf()}catch(e){}
+
 let course=null;try{course=JSON.parse(store.get('vcs-course'))}catch(e){}if(!course||!MED[course.med])course=null;
 const saveCourse=()=>store.set('vcs-course',JSON.stringify(course));
 const cSet={who:course?course.who:(me().n==='Me'?'':me().n),med:course?course.med:'watercolour',lv:course?course.lv:0,editing:!course};
@@ -1699,7 +1776,7 @@ function renderCourse(){const el=$('#course');if(!el)return;
     <h3 class="ch">${done===ls.length?'Course complete. Well done!':`${done} of ${ls.length} lessons done`}</h3><div class="cbar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div>
     <div class="acts">${next?`<button class="btn dark" id="cgo" data-open="${next.id}">${done?'Continue':'Start'}: ${esc(next.t)}</button>`:'<button class="btn dark" id="cedit2">Start another course</button>'}<button class="btn" id="cshop" aria-expanded="false">Shopping list</button></div>
     <div class="cshop" id="cshopbox" hidden><p class="mono">Everything for the whole course</p><ul>${m.kit.map(k=>`<li>${esc(k)}</li>`).join('')}</ul><button class="btn sm" id="ccopy">Copy list</button></div>
-    <ol class="clist">${ls.map((l,i)=>`<li class="${course.done[l.id]?'done':''}${next&&l.id===next.id?' next':''}"><button class="ctick" data-tick="${l.id}" aria-pressed="${!!course.done[l.id]}" aria-label="Mark ${esc(l.t)} as done">${tickSVG}</button><button class="crow" data-open="${l.id}"><span class="mono">${String(i+1).padStart(2,'0')} · ${l.k==='theory'?'Theory':'Practice'} · ${l.mins} min</span><b>${esc(l.t)}</b></button></li>`).join('')}</ol></div>`}
+    ${courseShelf(ls,course.done,next)}<ol class="clist">${ls.map((l,i)=>`<li class="${course.done[l.id]?'done':''}${next&&l.id===next.id?' next':''}"><button class="ctick" data-tick="${l.id}" aria-pressed="${!!course.done[l.id]}" aria-label="Mark ${esc(l.t)} as done">${tickSVG}</button><button class="crow" data-open="${l.id}"><span class="mono">${String(i+1).padStart(2,'0')} · ${l.k==='theory'?'Theory':'Practice'} · ${l.mins} min</span><b>${esc(l.t)}</b></button></li>`).join('')}</ol></div>`}
 $('#course').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.med){cSet.med=b.dataset.med;renderCourse()}else if(b.dataset.lv){cSet.lv=+b.dataset.lv;renderCourse()}
   else if(b.id==='cbuild'){cSet.who=($('#cwho').value||'').trim();const keep=course&&course.med===cSet.med&&course.lv===cSet.lv;course={who:cSet.who,med:cSet.med,lv:cSet.lv,done:keep?course.done:{},notes:course?course.notes||{}:{}};cSet.editing=false;saveCourse();renderCourse();toast('Your course is ready. Tap Start when you have your materials.')}
