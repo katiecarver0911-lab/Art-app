@@ -663,6 +663,38 @@ h2 em,h3 em,.ch em{font-style:italic;font-family:var(--serif)}
 @keyframes pull{from{opacity:.3;transform:translateY(-14px)}}
 #wm{font-family:var(--serif)!important;text-transform:none!important;font-size:24px!important;letter-spacing:-.01em!important;font-weight:400!important}
 .spine b{text-overflow:clip}
+/* open book (Bookcorner) */
+.obook{flex:none;display:grid;grid-template-columns:minmax(118px,38%) 1fr;width:min(560px,86vw);min-height:262px;background:light-dark(#fbfaf8,#1d1d1d);border-radius:4px 4px 2px 2px;box-shadow:0 22px 40px -24px rgba(0,0,0,.5),0 0 0 1px light-dark(rgba(0,0,0,.06),rgba(255,255,255,.06));overflow:hidden;scroll-snap-align:center;margin:0 6px;transform-origin:bottom left;animation:bookOpen .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes bookOpen{from{opacity:.4;transform:scaleX(.12) translateY(-14px)}60%{opacity:1}}
+.ocover{position:relative;background:var(--c);color:var(--t);padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:inset -10px 0 14px -8px rgba(0,0,0,.35)}
+.ocover b{font:400 clamp(24px,6vw,34px)/1 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.ocover .mono{font-size:9.5px;opacity:.8;text-transform:uppercase}
+.ocover i{display:block;height:44px;margin:0 -14px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 9px);opacity:.18}
+.osum{padding:14px 16px 14px;display:flex;flex-direction:column;gap:6px;color:var(--ink);font-size:14px;line-height:1.45;animation:sumIn .5s .25s both}
+@keyframes sumIn{from{opacity:0;transform:translateX(-10px)}}
+.osum .mono{font-size:10px;text-transform:uppercase;opacity:.6;margin:0}
+.osum h4{font:400 21px/1.1 var(--serif);margin:0}
+.osum p{margin:0}
+.osum dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0 6px;font-size:12.5px;border-top:1px solid var(--line);padding-top:6px}
+.osum dt{font:500 10px/1.6 "IBM Plex Mono",monospace;text-transform:uppercase;opacity:.6}.osum dd{margin:0}
+.osum .btn{align-self:flex-start;margin-top:auto}
+.thpick{margin:0 0 20px;text-align:center}
+#thlist details[hidden]{display:none}
+@media(max-width:520px){.obook{grid-template-columns:1fr;width:min(300px,82vw)}.ocover{min-height:118px}.ocover i{display:none}}
+/* lessons / library split */
+#s-theory[data-mode=lessons]>:not(.sh):not([data-lt-seg]):not(#course){display:none!important}
+#s-theory[data-mode=theory] #course,#s-theory[data-mode=theory] .thh.lib{display:none!important}
+/* home hero with the card stream flowing through it */
+.stage{position:relative}
+.hero{position:absolute;inset:0;z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0;font:400 clamp(48px,12.5vw,150px)/.9 var(--serif);letter-spacing:-.035em;color:var(--ink);will-change:filter,opacity}
+.hero em{font-style:italic}
+.hero small{display:block;max-width:min(36ch,78vw);margin-left:auto!important;margin-right:auto!important;font:500 11px/1.5 "Inter Tight",sans-serif;letter-spacing:.01em;color:var(--acc);margin:10px 0 8px}
+.strip.stream{height:clamp(400px,66svh,700px)!important;perspective:900px;overflow:hidden}
+.strip.stream .sc{top:0!important;border-radius:6px;box-shadow:0 18px 30px -18px rgba(0,0,0,.45);transition:opacity .4s,box-shadow .4s}
+.strip.stream .sc.act{box-shadow:0 30px 50px -22px rgba(0,0,0,.55),0 0 0 2px var(--acc)}
+.rue-intro{display:none}
+.strip.stream .sc.behind{filter:saturate(.9)}
+@media(max-width:700px){.hero{font-size:clamp(46px,14vw,74px);justify-content:flex-start;padding-top:12%}}
 </style>
 </head>
 <body>
@@ -683,7 +715,7 @@ h2 em,h3 em,.ch em{font-style:italic;font-family:var(--serif)}
   <div class="rue-bar mono"><span class="wm scatter" id="wm" aria-label="Value and Colour"></span><span class="rue-mid">(Index)</span>
     <nav class="rue-nav" aria-label="Sections"><button data-go="ref">Reference</button><button data-go="paint">Paint</button><button data-go="palette">Palette</button><button data-go="learn">Learn</button></nav></div>
   <p class="rue-intro mono">(01)<br>Explore value, colour<br>and shape. A live coach<br>for the easel, ©2026 studio</p>
-  <div class="strip" id="ribbon" tabindex="0" role="group" aria-label="Tools. Swipe, or use the arrow keys, then tap the large image to open it"></div>
+  <div class="stage"><h1 class="hero"><span>See your</span><small>(01) A live coach for the easel · values, colour and shape</small><span>painting <em>clearly</em>.</span></h1><div class="strip stream" id="ribbon" tabindex="0" role="group" aria-label="Tools. Swipe, or use the arrow keys, then tap the large image to open it"></div></div>
   <div class="rcap">
     <div class="rcap-l"><span class="mono" id="rnum">(01/12)</span><div class="rmask"><h2 id="rtitle">Values</h2></div><div class="rmask"><p id="rline"></p></div></div>
     <div class="rcap-r"><button class="mono rbtn" id="rprev" aria-label="Previous">(Prev)</button><button class="mono rbtn" id="rnext" aria-label="Next">(Next)</button><button class="rgo" id="rgo">Open <span aria-hidden="true">→</span></button></div>
@@ -801,7 +833,7 @@ h2 em,h3 em,.ch em{font-style:italic;font-family:var(--serif)}
 <!-- LEARN -->
 <section class="sec" id="s-learn" hidden>
   <header class="sh"><div><h2>Learn</h2><p>A daily prompt matched to your taste, the full art and colour theory guide, and your Pinterest board.</p></div></header>
-  <div class="seg ltabs" data-lt-seg><button data-lt="prompt" class="on">Daily prompt</button><button data-lt="theory">Theory</button><button data-lt="pins">Pinterest</button></div>
+  <div class="seg ltabs" data-lt-seg><button data-lt="prompt" class="on">Daily prompt</button><button data-lt="lessons">Lessons</button><button data-lt="theory">Library</button><button data-lt="pins">Pinterest</button></div>
   <div class="lt" id="lt-prompt"><div class="learn-grid">
     <div><div class="pcard"><p class="pd" id="pdate"></p><p class="pt" id="ptext"></p><p class="pn" id="pnotes"></p><div class="ptags" id="ptags"></div>
       <div class="acts"><button class="btn dark" id="pcheck">Check it</button><button class="btn" id="pnew">Another prompt</button><button class="btn" id="pdone">Mark as done</button></div><p class="tip" id="pcount" style="color:inherit;opacity:.75"></p></div></div>
@@ -836,9 +868,9 @@ h2 em,h3 em,.ch em{font-style:italic;font-family:var(--serif)}
   </div>
 </section>
 <!-- THEORY -->
-<section class="sec" id="s-theory" hidden>
+<section class="sec" id="s-theory" data-mode="theory" hidden>
   <header class="sh"><div><h2>Theory</h2><p>A painter’s guide to art and colour theory. Build a step-by-step course for your materials and level, or browse the theory library below.</p></div></header>
-  <div class="seg ltabs" data-lt-seg><button data-lt="prompt">Daily prompt</button><button data-lt="theory" class="on">Theory</button><button data-lt="pins">Pinterest</button></div>
+  <div class="seg ltabs" data-lt-seg><button data-lt="prompt">Daily prompt</button><button data-lt="lessons">Lessons</button><button data-lt="theory" class="on">Library</button><button data-lt="pins">Pinterest</button></div>
   <div id="course"></div>
   <h3 class="thh lib">Theory library</h3>
   <div class="seg ltabs" id="thseg"><button data-v="all" class="on">Everything</button><button data-v="art">Art theory</button><button data-v="colour">Colour theory</button></div>
@@ -1253,7 +1285,7 @@ $('#rprev').addEventListener('click',()=>{rib.idle=0;rib.target=Math.round(rib.t
 $('#rgo').addEventListener('click',()=>openCard(CARDS[act()][0]));
 $('#rtop').addEventListener('click',()=>goTop());
 addEventListener('resize',()=>later(ribGeom));
-function openCard(k){if(k==='prompt'||k==='learn'||k==='pins'){openLearn(k==='learn'?'theory':k);return}if(['values','notan','shapes','recolour','orig'].includes(k)){RS.view=k;syncChips('rview',k);showSec('ref')}
+function openCard(k){if(k==='prompt'||k==='learn'||k==='pins'){openLearn(k==='learn'?'lessons':k);return}if(['values','notan','shapes','recolour','orig'].includes(k)){RS.view=k;syncChips('rview',k);showSec('ref')}
   else if(k==='diff'||k==='bw'){showSec('paint');setLMode(k)}
   else if(k==='chroma'){RS.view='chroma';syncChips('rview','chroma');showSec('ref')}else if(k==='palette')showSec('palette')}
 function homeReady(){if(homeReady.done)return;homeReady.done=true;$('#s-home').classList.add('ready');$$('#wm span').forEach(s=>s.style.transform='none');$('#wm').classList.remove('scatter');(rib.cards||[]).forEach((c,i)=>setTimeout(()=>c.classList.add('on'),reduce?0:120+i*70))}
@@ -1283,7 +1315,7 @@ function showSec(s){if(curSec==='paint'&&s!=='paint'){if(LV.focus)setFocus(false
   if(s==='home'){drawThumbs(false);startRibbon();setTimeout(manifFill,50)}if(s==='learn')renderPrompt();if(s==='paint'){if(!refSmall)prepRefSmall();analysePaint();renderPaint()}if(s==='ref')renderRef();if(s==='palette')pbRef();secIn(s)}
 $$('.rail button[data-s]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.s===curSec||(b.dataset.s==='learn'&&curSec==='theory')){goTop();return}b.dataset.s==='learn'?openLearn(learnTab):showSec(b.dataset.s)}));
 let learnTab='prompt';
-function openLearn(t){learnTab=t;$$('[data-lt]').forEach(b=>b.classList.toggle('on',b.dataset.lt===t));if(t==='theory'){showSec('theory');return}showSec('learn');CHIP.ltab(t)}
+function openLearn(t){learnTab=t;$$('[data-lt]').forEach(b=>b.classList.toggle('on',b.dataset.lt===t));if(t==='theory'||t==='lessons'){const S=$('#s-theory');S.dataset.mode=t;const h=S.querySelector('.sh h2'),p=S.querySelector('.sh p');h.innerHTML=t==='lessons'?'Your <em>lessons</em>':'Theory <em>library</em>';p.textContent=t==='lessons'?'A step-by-step course for your materials and level. Each book is a lesson: tick it off when you finish.':'Every topic is a book. Open one for a quick summary, then read the full lesson, key ideas and videos below.';showSec('theory');return}showSec('learn');CHIP.ltab(t)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(b)openLearn(b.dataset.lt)});$$('[data-go]').forEach(b=>b.addEventListener('click',()=>showSec(b.dataset.go)));
 document.addEventListener('paste',e=>{const x=[...(e.clipboardData?.files||[])].find(q=>/^image\//.test(q.type));if(!x)return;if(curSec==='ref'||curSec==='home')readFile(x,setRef);else if(curSec==='paint')readFile(x,snapPaint);});
 
@@ -1704,7 +1736,7 @@ function removePerson(id){try{Object.keys(localStorage).filter(k=>k.startsWith(i
 $$('.avbtn').forEach(b=>b.addEventListener('click',openAcct));paintAvatar();
 
 /* ================= SEARCH ================= */
-function openTopic(id){closeSearch();openLearn('theory');setThG('all');setTimeout(()=>{const d=$('#th-'+id);if(d){d.open=true;goTo(d)}},380)}
+function openTopic(id){closeSearch();openLearn('theory');setTimeout(()=>selectBook(id),380)}
 function goGloss(){closeSearch();openLearn('theory');setTimeout(()=>goTo($('#gloss')),380)}
 function goView(v){closeSearch();RS.view=v;syncChips('rview',v);showSec('ref')}
 function searchIndex(){const I=[],add=(g,t,s,go,extra='')=>I.push({g,t,s,go,h:(t+' '+s+' '+extra).toLowerCase()});
@@ -1714,7 +1746,7 @@ function searchIndex(){const I=[],add=(g,t,s,go,extra='')=>I.push({g,t,s,go,h:(t
   add('Tools','Palette builder','Photograph your palette or lock one paint and build the rest',()=>{closeSearch();showSec('palette')},'colours mixing cohesive harmony');
   add('Tools','Daily prompt','A small drawing idea for today',()=>{closeSearch();openLearn('prompt')},'idea exercise inspiration');
   add('Tools','Pinterest','Your inspiration board',()=>{closeSearch();openLearn('pins')},'inspiration board taste');
-  add('Tools','My course','Your step-by-step painting programme',()=>{closeSearch();openLearn('theory');setTimeout(()=>goTo($('#course')),380)},'lessons programme progress materials level');
+  add('Tools','My course','Your step-by-step painting programme',()=>{closeSearch();openLearn('lessons')},'lessons programme progress materials level');
   add('Tools','Sign in or switch person','Who’s painting on this device',()=>{closeSearch();openAcct()},'login account profile dad user');
   TOPICS.forEach(t=>add('Theory',t.n,t.s,()=>openTopic(t.id),(t.body||'').replace(/<[^>]+>/g,' ')+' '+t.keys.join(' ')+' '+t.try));
   GLOSS.forEach(([t,d,k])=>add('Key terms',t,d,k?()=>{closeSearch();CHECKS[k][1]()}:goGloss));
@@ -1749,14 +1781,52 @@ function renderShelf(){const list=TOPICS.filter(t=>thG==='all'||t.g===thG);let w
   if(!w){w=document.createElement('div');w.id='thshelf';w.className='shelfwrap';$('#thlist').before(w)}
   w.innerHTML=`<div class="shelfhd"><p class="mono">(Library) ${list.length} books · tap a spine to open it</p></div><div class="shelf" role="list">${list.map((t,i)=>spineHTML(t.id,t.n,String(i+1).padStart(2,'0'),i,'',`data-book="${t.id}" role="listitem"`)).join('')}<span class="bookend" aria-hidden="true"></span></div>`;
   try{fadeEdges(w.querySelector('.shelf'))}catch(e){}}
-{const _rt=renderTheory;renderTheory=function(){_rt();renderShelf()}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;const id=b.dataset.book,d=$('#th-'+id);if(!d)return;
-  $$('#thshelf .spine').forEach(s=>s.classList.toggle('on',s===b));$$('#thlist details').forEach(x=>{if(x!==d)x.open=false});d.open=true;d.classList.remove('pulled');void d.offsetWidth;d.classList.add('pulled');setTimeout(()=>goTo(d),220)});
+{const _rt=renderTheory;renderTheory=function(){_rt();renderShelf();$$('#thlist details').forEach(x=>{const me=!!BOOK&&x.id==='th-'+BOOK;x.hidden=!me;if(me)x.open=true});const p=$('#thpick');if(p)p.hidden=!!BOOK}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;selectBook(b.dataset.book)});
 function courseShelf(ls,done,next){return`<div class="shelfwrap"><div class="shelf" role="list">${ls.map((l,i)=>spineHTML(l.id+course.med,l.t,String(i+1).padStart(2,'0'),i+(l.k==='theory'?0:3),(done[l.id]?' done':'')+(next&&next.id===l.id?' next':''),`data-open="${l.id}" role="listitem"`)).join('')}<span class="bookend" aria-hidden="true"></span></div></div>`}
 /* italic accent on the second word of section titles, Halvo style */
 $$('.sh h2').forEach(h=>{const w=h.textContent.trim().split(' ');if(w.length>1&&!h.querySelector('em'))h.innerHTML=esc(w[0])+' <em>'+esc(w.slice(1).join(' '))+'</em>'});
 {const m=$('#manif h3');if(m&&!m.querySelector('em'))m.innerHTML=m.innerHTML.replace('values','<em>values</em>').replace('what you see','<em>what you see</em>')}
-try{renderShelf()}catch(e){}
+
+
+/* ---------- open a book on the shelf (Bookcorner style) ---------- */
+let BOOK=null;
+function bookCover(t,i){const h=hsh(t.id),[c,tc]=BOOKC[(h+i*5)%BOOKC.length];return{c,tc}}
+function selectBook(id,scroll=true){const list=TOPICS.filter(t=>thG==='all'||t.g===thG),i=list.findIndex(t=>t.id===id);if(i<0){setThG('all');return selectBook(id,scroll)}
+  BOOK=id;renderShelf();const t=list[i];
+  $$('#thlist details').forEach(x=>{const me=x.id==='th-'+id;x.hidden=!me;x.open=me});$('#thpick')&&($('#thpick').hidden=true);
+  const ob=$('#thshelf .obook');if(ob){ob.scrollIntoView({behavior:reduce?'auto':'smooth',inline:'center',block:'nearest'})}
+  if(scroll)setTimeout(()=>goTo($('#thshelf')),60)}
+function closeBook(){BOOK=null;renderShelf();$$('#thlist details').forEach(x=>{x.hidden=true;x.open=false});$('#thpick')&&($('#thpick').hidden=false)}
+const firstSent=html=>{const s=html.replace(/<[^>]+>/g,'').split(/(?<=\.)\s/);return s.slice(0,2).join(' ')};
+renderShelf=function(){const list=TOPICS.filter(t=>thG==='all'||t.g===thG);let w=$('#thshelf');
+  if(!w){w=document.createElement('div');w.id='thshelf';w.className='shelfwrap';$('#thlist').before(w);const p=document.createElement('p');p.id='thpick';p.className='tip thpick';p.textContent='Pick a book from the shelf to open it.';$('#thlist').before(p)}
+  w.innerHTML=`<div class="shelfhd"><p class="mono">(Library) ${list.length} books · tap a spine to open it</p>${BOOK?'<button class="mono clink" id="bkclose">Close book</button>':''}</div><div class="shelf" role="list">${list.map((t,i)=>{if(t.id!==BOOK)return spineHTML(t.id,t.n,String(i+1).padStart(2,'0'),i,'',`data-book="${t.id}" role="listitem"`);
+    const {c,tc}=bookCover(t,i);return`<article class="obook" role="listitem" aria-label="${esc(t.n)}"><div class="ocover" style="--c:${c};--t:${tc}"><span class="mono">${t.g==='art'?'Art theory':'Colour theory'} · ${String(i+1).padStart(2,'0')}</span><b>${esc(t.n)}</b><i aria-hidden="true"></i><span class="mono">Value &amp; Colour Studio</span></div>
+      <div class="osum"><p class="mono">Summary</p><h4>${esc(t.s)}</h4><p>${esc(firstSent(t.body))}</p><dl><dt>Key ideas</dt><dd>${t.keys.length}</dd><dt>Videos</dt><dd>${t.vids.length}</dd><dt>Try</dt><dd>${esc(t.try.split('.')[0])}</dd></dl><button class="btn sm dark" data-readbook="${t.id}">Read in full ↓</button></div></article>`}).join('')}<span class="bookend" aria-hidden="true"></span></div>`;
+  try{const s=w.querySelector('.shelf');delete s.dataset.fx;fadeEdges(s)}catch(e){}};
+document.addEventListener('click',e=>{const r=e.target.closest('[data-readbook]');if(r){const d=$('#th-'+r.dataset.readbook);if(d){d.open=true;goTo(d)}return}if(e.target.closest('#bkclose'))closeBook()},true);
+{const _st=setThG;setThG=function(v){_st(v);if(BOOK&&!TOPICS.some(t=>t.id===BOOK&&(v==='all'||t.g===v)))BOOK=null;if(BOOK)selectBook(BOOK,false);else closeBook()}}
+
+try{closeBook()}catch(e){}
+
+/* ---------- Halvo-style 3D card stream for the home carousel ---------- */
+{const tanh=Math.tanh;
+ ribGeom=function(){const el=$('#ribbon');if(!el||!el.clientWidth)return;rib.W=el.clientWidth;rib.H=el.clientHeight;const narrow=rib.W<700;
+   rib.bw=Math.round(narrow?rib.W*0.27:Math.min(rib.W*0.13,rib.H*0.3));rib.sw=rib.bw*0.5;rib.gap=8;el.style.setProperty('--bw',rib.bw+'px');placeCards()};
+ placeCards=function(){if(!rib.cards||!rib.W)return;const W=rib.W,H=rib.H,bw=rib.bw,bh=bw*4/3,narrow=W<700,v=Math.max(-1,Math.min(1,rib.vel*8));
+   rib.cards.forEach((c,i)=>{const d=wrapD(i-rib.pos);
+     if(d<-2.8||d>6.6){if(c.style.visibility!=='hidden')c.style.visibility='hidden';return}if(c.style.visibility)c.style.visibility='';
+     const u=(d+2.8)/9.4,B=(p0,p1,p2,p3)=>{const m=1-u;return m*m*m*p0+3*m*m*u*p1+3*m*u*u*p2+u*u*u*p3};
+     let x=W*B(-0.22,narrow?0.30:0.22,narrow?0.40:0.42,narrow?1.15:1.08),y=H*B(1.12,narrow?0.92:0.98,narrow?0.30:0.22,0.06),z=280-1150*u,ry=-38+30*u,rz=-26+30*u;
+     let o=Math.min(1,(d+2.8)/0.8,(6.6-d)/1.4);o=Math.max(0,o);
+     if(reduce){ry=0;rz=0}
+     ry+=v*-10;
+     c.style.transform=`translate3d(${(x-bw/2).toFixed(1)}px,${(y-bh/2).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+     c.style.opacity=o.toFixed(3);c.style.zIndex=String(d>0.55?20-Math.round(d*2):100-Math.round(Math.abs(d)*10));c.classList.toggle('act',Math.abs(d)<0.5);c.classList.toggle('behind',d>0.55)})};
+ /* soft blur on the headline as you scroll away, like Halvo */
+ let hq=0;addEventListener('scroll',()=>{if(hq)return;hq=requestAnimationFrame(()=>{hq=0;const h=$('.hero');if(!h||reduce)return;const k=Math.min(1,scrollY/(innerHeight*0.6));h.style.filter=k>0.02?`blur(${(k*10).toFixed(1)}px)`:'';h.style.opacity=(1-k*0.7).toFixed(3)})},{passive:true});
+}
 
 let course=null;try{course=JSON.parse(store.get('vcs-course'))}catch(e){}if(!course||!MED[course.med])course=null;
 const saveCourse=()=>store.set('vcs-course',JSON.stringify(course));
