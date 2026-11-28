@@ -807,6 +807,53 @@ main{padding-bottom:40px!important}
 .statement .rb{font:400 clamp(30px,6.4vw,64px)/1.08 var(--serif)!important;letter-spacing:-.02em}
 .bigsub{transition:opacity .2s}
 @media(min-width:760px){.bigsub{margin-top:14px!important;text-align:right}}
+/* ===== v13: title above the carousel, real bookbinding ===== */
+.bigt{position:absolute!important;top:0;left:0;right:0;margin:0!important}
+.bigsub{margin:6px 0 0!important;text-align:right;opacity:.7!important}
+.bigt .ghost{opacity:.26}
+/* cloth, leather, linen, buckram */
+.spine,.bkfront,.fcov,.ocover{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.spine{background-color:var(--c)!important;background-image:linear-gradient(90deg,rgba(0,0,0,.38) 0%,rgba(255,255,255,.10) 14%,rgba(255,255,255,.16) 26%,rgba(255,255,255,0) 48%,rgba(0,0,0,.10) 74%,rgba(0,0,0,.42) 100%),var(--grain),linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.10));background-size:100% 100%,160px 160px,100% 100%;background-blend-mode:normal,multiply,normal;border-radius:3px 3px 2px 2px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.25),1px 0 0 rgba(0,0,0,.25),0 2px 3px rgba(0,0,0,.18)!important;transform:rotate(var(--lean,0deg));transform-origin:bottom left;color:var(--t)}
+.spine.rb-cloth{background-image:linear-gradient(90deg,rgba(0,0,0,.38) 0%,rgba(255,255,255,.10) 14%,rgba(255,255,255,.16) 26%,rgba(255,255,255,0) 48%,rgba(0,0,0,.10) 74%,rgba(0,0,0,.42) 100%),repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 2.5px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 2.5px),var(--grain)}
+.spine.rb-leather{background-image:linear-gradient(90deg,rgba(0,0,0,.45) 0%,rgba(255,255,255,.14) 16%,rgba(255,255,255,.22) 24%,rgba(255,255,255,0) 50%,rgba(0,0,0,.14) 74%,rgba(0,0,0,.5) 100%),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.08),transparent 60%),var(--grain)}
+.spine.rb-linen,.spine.rb-buckram{background-image:linear-gradient(90deg,rgba(0,0,0,.22) 0%,rgba(255,255,255,.18) 18%,rgba(255,255,255,0) 50%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.28) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),var(--grain)}
+.spine b{font:400 var(--fs)/1 var(--serif)!important;letter-spacing:.01em;color:var(--t);text-shadow:0 1px 0 rgba(0,0,0,.35),0 -.5px 0 rgba(255,255,255,.18)}
+.spine.caps b{font-variant:small-caps;letter-spacing:.06em;text-transform:none!important}
+.spine:not(.rb-linen):not(.rb-buckram) b{background:linear-gradient(180deg,#f3e3b1,#c9a75e 45%,#e9d39a 60%,#b48f48);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+.spine small{font:400 9px/1 var(--serif)!important;opacity:.85;letter-spacing:.08em;color:var(--t)}
+.spine small.imp{font-size:8px!important;opacity:.6}
+.spine i{display:none}
+.spine.bands1::before,.spine.bands2::before,.spine.bands2::after,.spine.bands1::after{content:'';position:absolute;left:3px;right:3px;height:5px;border-top:1px solid rgba(214,186,120,.75);border-bottom:1px solid rgba(214,186,120,.75)}
+.spine.bands1::before,.spine.bands2::before{top:26px}.spine.bands1::after,.spine.bands2::after{bottom:24px}
+.spine.bands2{box-shadow:inset 0 30px 0 -26px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.25),1px 0 0 rgba(0,0,0,.25),0 2px 3px rgba(0,0,0,.18)!important}
+.spine.rb-linen.bands1::before,.spine.rb-linen.bands1::after,.spine.rb-buckram.bands1::before,.spine.rb-buckram.bands1::after,.spine.rb-linen.bands2::before,.spine.rb-linen.bands2::after,.spine.rb-buckram.bands2::before,.spine.rb-buckram.bands2::after{border-color:rgba(60,46,36,.45)}
+.spine:hover,.spine:focus-visible{transform:translateY(-10px) rotate(var(--lean,0deg))}
+.spine.next{transform:translateY(-8px) rotate(var(--lean,0deg))}
+/* done = a silk ribbon bookmark, not a badge */
+.spine.done::before{content:''!important;position:absolute;top:-2px;left:auto;right:7px;width:7px;height:34px;border:0!important;border-radius:0;background:linear-gradient(90deg,#8e1f1f,#b8322c 50%,#7d1a1a);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transform:none;z-index:2}
+.spine.done{filter:none}
+/* oak shelf */
+.shelfwrap::after{height:14px!important;border-radius:2px!important;background:linear-gradient(180deg,#d8c3a0 0,#c4aa82 30%,#a88c63 100%),repeating-linear-gradient(90deg,rgba(80,55,30,.12) 0 2px,transparent 2px 23px)!important;background-blend-mode:multiply;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 18px -10px rgba(60,40,20,.5)!important}
+.bookend{background:linear-gradient(90deg,#9b9a96,#c9c8c4 40%,#8f8e8a)!important;border-radius:2px 10px 2px 2px!important}
+/* covers */
+.bkfront,.fcov,.ocover{background-color:var(--c)!important;background-image:linear-gradient(90deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.12) 4%,rgba(255,255,255,.08) 6%,rgba(255,255,255,0) 14%,rgba(0,0,0,.06) 100%),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 2.5px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 2.5px),var(--grain)!important}
+.bkfront.rb-leather{background-image:linear-gradient(90deg,rgba(0,0,0,.4) 0,rgba(0,0,0,.12) 4%,rgba(255,255,255,.1) 6%,rgba(255,255,255,0) 18%),radial-gradient(ellipse at 35% 25%,rgba(255,255,255,.1),transparent 60%),var(--grain)!important}
+.bkfront{padding:16px!important}
+.bkfront .frame{position:absolute;inset:16px 14px 16px 22px;border:1px solid rgba(214,186,120,.7);outline:1px solid rgba(214,186,120,.45);outline-offset:-5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:18px 12px}
+.bkfront.rb-linen .frame,.bkfront.rb-buckram .frame{border-color:rgba(60,46,36,.5);outline-color:rgba(60,46,36,.3)}
+.bkfront b{font:400 clamp(30px,8vw,40px)/1.02 var(--serif)!important;background:linear-gradient(180deg,#f3e3b1,#c9a75e 45%,#e9d39a 60%,#b48f48);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+.bkfront.rb-linen b,.bkfront.rb-buckram b{background:none;color:var(--t);filter:none}
+.bkfront .mono{font:400 10px var(--serif)!important;letter-spacing:.14em;text-transform:uppercase;color:#d6ba78;opacity:.9}
+.bkfront.rb-linen .mono,.bkfront.rb-buckram .mono{color:var(--t)}
+.bkfront .orn{font-size:20px;color:#d6ba78;opacity:.8}.bkfront.rb-linen .orn,.bkfront.rb-buckram .orn{color:var(--t)}
+.bkfront i{display:none}
+.bkback{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px),var(--grain);background-blend-mode:multiply}
+.bkpage{background-image:linear-gradient(90deg,rgba(0,0,0,.08),transparent 10%),var(--grain);background-blend-mode:normal,soft-light}
+.fcov b{font:400 14px/1 var(--serif)!important;background:linear-gradient(180deg,#f3e3b1,#c9a75e 45%,#e9d39a 60%,#b48f48);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fcov.rb-linen b,.fcov.rb-buckram b{background:none;color:var(--t)}
+.fcov{box-shadow:inset 4px 0 0 rgba(0,0,0,.2),inset 0 0 0 5px rgba(0,0,0,0),0 14px 22px -12px rgba(0,0,0,.55)!important;border:1px solid rgba(0,0,0,.2)}
+.fcov .mono{color:#d6ba78;font-family:var(--serif)!important;letter-spacing:.1em}
+@media(max-width:759px){.bigsub{text-align:left!important;padding-right:110px;margin-top:14px!important}}
 </style>
 </head>
 <body>
@@ -827,7 +874,7 @@ main{padding-bottom:40px!important}
   <div class="rue-bar mono"><span class="wm scatter" id="wm" aria-label="Value and Colour"></span><span class="rue-mid">(Index)</span>
     <nav class="rue-nav" aria-label="Sections"><button data-go="ref">Reference</button><button data-go="paint">Paint</button><button data-go="palette">Palette</button><button data-go="learn">Learn</button></nav></div>
   <p class="rue-intro mono">(01)<br>Explore value, colour<br>and shape. A live coach<br>for the easel, ©2026 studio</p>
-  <div class="herowrap"><h1 class="bigt" aria-label="Value and colour"><span class="bt solid">Value &amp; <br><em>colour</em></span><span class="bt ghost" aria-hidden="true">Value &amp; <br><em>colour</em></span></h1><p class="bigsub mono">(01) A live coach for the easel.<br>Values, colour and shape. ©2026</p>
+  <div class="herowrap"><p class="bigsub mono">(01) A live coach for the easel.<br>Values, colour and shape. ©2026</p><h1 class="bigt" aria-label="Value and colour"><span class="bt solid">Value &amp; <br><em>colour</em></span><span class="bt ghost" aria-hidden="true">Value &amp; <br><em>colour</em></span></h1>
 <div class="stage" id="stage"><div class="stick">
   <div class="strip stream calm" id="ribbon" tabindex="0" role="group" aria-label="Tools. Scroll to move through them, then tap the large image to open it"></div>
   <div class="rcap">
@@ -2168,6 +2215,32 @@ const SAMPLES=[['cows','Cows at sunset'],['willow','Willow'],['arches','Arches']
 $('#refpick').innerHTML=SAMPLES.map(([k,t])=>`<button data-ref="${k}" aria-label="Use sample photo: ${t}" title="${t}"><img src="${IMGSRC(`images/refs/${k}.jpg`)}" alt="" loading="lazy"></button>`).join('');
 $('#refpick').addEventListener('click',e=>{const b=e.target.closest('[data-ref]');if(!b)return;const im=new Image();im.onload=()=>{setRef(scaled(im,1000),'sample photo');$$('#refpick button').forEach(x=>x.classList.toggle('on',x===b));DEMO.frames=null};im.onerror=()=>toast('That sample photo could not load.');im.src=IMGSRC(`images/refs/${b.dataset.ref}.jpg`)});
 window.vcsCourse={LS,openLesson,showStep,courseList};
+
+/* ---------- realistic bookbinding: cloth, leather, buckram, gilt ---------- */
+BOOKC.splice(0,BOOKC.length,
+ ['#5b211d','#d8bd7c','cloth'],['#1f3b2f','#d8bd7c','cloth'],['#1e2b45','#d8bd7c','cloth'],['#2a2420','#d8bd7c','leather'],
+ ['#dccfb5','#3a2e24','linen'],['#7a4a2c','#e7cf98','leather'],['#46596a','#e9dfc8','cloth'],['#9a4c30','#f0dcb0','cloth'],
+ ['#c7b088','#3a2e24','buckram'],['#3c3352','#d8bd7c','cloth'],['#6f704a','#efe3c0','linen'],['#b8a888','#2e2a24','linen'],
+ ['#24363b','#d8bd7c','leather'],['#8c2f2a','#e8d2a0','cloth']);
+spineHTML=function(id,title,sub,i,extra='',attr=''){const h=hsh(id),[c,t,kind]=BOOKC[(h+i*5)%BOOKC.length],L=title.length,caps=(h>>5)%3===0;
+  let fs=L>30?13:L>22?15:L>14?17:19;const per=caps?0.62:0.46;let H=Math.max(160+h%46,Math.ceil(L*fs*per+70));if(H>272){fs=Math.max(11,Math.floor((272-70)/(L*per)));H=Math.max(160+h%46,Math.ceil(L*fs*per+70))}
+  const W=Math.max(36,Math.min(58,fs*1.85+(h>>3)%12)),bands=(h>>9)%3,lean=(h>>11)%9===0?((h>>4)%2?-2.2:2):0;
+  return`<button class="spine rb-${kind}${caps?' caps':''}${bands?' bands'+bands:''}${extra}" ${attr} style="--c:${c};--t:${t};--h:${H}px;--w:${W}px;--fs:${fs}px;--lean:${lean}deg" aria-label="${esc(title)}"><small>${esc(sub)}</small><b>${esc(title)}</b><small class="imp">V&amp;C</small></button>`};
+/* covers that open in the reader and on tool pages get the same binding */
+{const _ob=openBook;openBook=function(id,from){const t=TOPICS.find(x=>x.id===id);_ob(id,from);if(!t)return;const i=TOPICS.indexOf(t),[c,tc,kind]=BOOKC[(hsh(t.id)+i*5)%BOOKC.length],f=$('#bkfront'),bb=$('#bkback');
+  f.className='bkfront rb-'+kind;f.style.cssText=`--c:${c};--t:${tc}`;f.innerHTML=`<span class="frame"><span class="mono">${t.g==='art'?'Art theory':'Colour theory'}</span><b>${esc(t.n)}</b><span class="orn" aria-hidden="true">❦</span><span class="mono">Value &amp; Colour Studio</span></span>`;bb.style.cssText=`--c:${c}`}}
+{const _fh=furtherHTML;furtherHTML=function(ids,lead){return _fh(ids,lead).replace(/<span class="fcov" style="--c:([^;]+);--t:([^"]+)">/g,(m,c,t)=>{const k=(BOOKC.find(b=>b[0]===c)||[])[2]||'cloth';return`<span class="fcov rb-${k}" style="--c:${c};--t:${t}">`})}}
+try{renderTheory();renderCourse();furtherRef();$('#furth-paint').innerHTML=furtherHTML(FURTHER.paint,'Reading your painting’s <em>values</em>');$('#furth-palette').innerHTML=furtherHTML(FURTHER.palette,'Why some colours <em>belong</em>')}catch(e){}
+
+/* ---------- home title: sits above the carousel; only the exact parts over a photo go see-through ---------- */
+function layHero(){const t=$('.bigt'),st=$('#stage'),sub=$('.bigsub');if(!t||!st||!rib.W)return;const th=t.offsetHeight,cardTop=rib.H-10-rib.bw*4/3,subH=sub?sub.offsetHeight+8:0;t.style.top=subH+'px';st.style.marginTop=Math.round(th*0.58-cardTop)+'px'}
+updBigT=function(){const s=$('.bigt .solid');if(!s||!rib.cards)return;const r=s.getBoundingClientRect();let d=`M0 0H${r.width.toFixed(1)}V${r.height.toFixed(1)}H0Z`,any=false;
+  rib.cards.forEach(c=>{if(c.style.visibility==='hidden'||+c.style.opacity<0.05)return;const q=c.getBoundingClientRect();if(q.right<r.left||q.left>r.right||q.bottom<r.top||q.top>r.bottom)return;any=true;
+    const x0=Math.max(-2,q.left-r.left),y0=Math.max(-2,q.top-r.top),x1=Math.min(r.width+2,q.right-r.left),y1=Math.min(r.height+2,q.bottom-r.top),k=Math.min(10,(x1-x0)/2,(y1-y0)/2);
+    d+=`M${(x0+k).toFixed(1)} ${y0.toFixed(1)}H${(x1-k).toFixed(1)}Q${x1.toFixed(1)} ${y0.toFixed(1)} ${x1.toFixed(1)} ${(y0+k).toFixed(1)}V${y1.toFixed(1)}H${x0.toFixed(1)}V${(y0+k).toFixed(1)}Q${x0.toFixed(1)} ${y0.toFixed(1)} ${(x0+k).toFixed(1)} ${y0.toFixed(1)}Z`});
+  s.style.clipPath=any?`path(evenodd,'${d}')`:''};
+{const _g=ribGeom;ribGeom=function(){_g();layHero()}}
+addEventListener('load',()=>{try{ribGeom()}catch(e){}});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{ribGeom()}catch(e){}});
 
 /* ---------- sample content so every section opens mid-use ---------- */
 function samplePainting(){const c=document.createElement('canvas');c.width=960;c.height=720;const g=c.getContext('2d',{willReadFrequently:true}),r=seedRng(5);
